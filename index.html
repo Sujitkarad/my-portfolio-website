@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sujit Karad — Computer Engineering student focused on DSA, AI/ML and practical software projects.">
+  <meta name="theme-color" content="#0b0d10">
+  <title>Sujit Karad — Computer Engineering & AI/ML</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b0d10;--surface:#111419;--surface2:#151922;--text:#f4f6f8;--muted:#9aa3af;--line:#252a33;--accent:#7dd3fc;--max:1120px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .mono{font-family:"JetBrains Mono",monospace}
+    header{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(11,13,16,.82);backdrop-filter:blur(18px)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;letter-spacing:-.04em}.brand span{color:var(--accent)}
+    .links{display:flex;gap:28px;list-style:none}.links a{font-size:14px;color:var(--muted);transition:.2s}.links a:hover{color:var(--text)}
+    .menu{display:none;background:none;border:0;color:var(--text);font-size:24px}
+    main{padding-top:72px}
+    section{padding:110px 0;border-bottom:1px solid var(--line)}
+    .hero{min-height:calc(100vh - 72px);display:flex;align-items:center;position:relative;overflow:hidden}
+    .hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(125,211,252,.12),transparent 68%);right:-180px;top:50%;transform:translateY(-50%);pointer-events:none}
+    .eyebrow{font:500 13px "JetBrains Mono",monospace;color:var(--accent);margin-bottom:20px}
+    h1{font-size:clamp(48px,8vw,88px);line-height:1.02;letter-spacing:-.065em;max-width:900px}
+    .hero h1 em{font-style:normal;color:#aeb7c3}
+    .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:680px;margin:26px 0 34px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:9px;border:1px solid var(--line);font-weight:600;font-size:14px;transition:.2s}.btn.primary{background:var(--text);color:#0b0d10;border-color:var(--text)}.btn:hover{transform:translateY(-2px);border-color:#46505d}.btn.primary:hover{background:#dce2e8}
+    .section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:40px}.section-head h2{font-size:34px;letter-spacing:-.04em}.section-head p{color:var(--muted);max-width:520px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;transition:.25s}.card:hover{transform:translateY(-4px);border-color:#3b4450;background:var(--surface2)}
+    .number{font:500 12px "JetBrains Mono",monospace;color:var(--accent);margin-bottom:28px}.card h3{font-size:19px;margin-bottom:8px;letter-spacing:-.02em}.card p{color:var(--muted);font-size:14px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{font:400 12px "JetBrains Mono",monospace;color:#c4ccd6;border:1px solid var(--line);border-radius:999px;padding:6px 9px}
+    .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}.about-copy{color:var(--muted);font-size:17px}.about-copy p+p{margin-top:18px}
+    .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.fact{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.fact small{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.fact strong{font-size:15px}
+    .contact{display:flex;justify-content:space-between;gap:40px;align-items:end}.contact h2{font-size:clamp(38px,6vw,64px);letter-spacing:-.055em;max-width:700px}.contact p{color:var(--muted);margin-top:16px;max-width:580px}.socials{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.socials a{padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:#cdd3da}.socials a:hover{border-color:#566170;color:var(--text)}
+    footer{padding:28px 0;color:#737d89;font:400 12px "JetBrains Mono",monospace;display:flex;justify-content:space-between;gap:20px}
+    @media(max-width:800px){.links{display:none}.menu{display:block}.hero{min-height:80vh}.grid{grid-template-columns:1fr}.about{grid-template-columns:1fr;gap:36px}.contact{display:block}.socials{justify-content:flex-start;margin-top:28px}section{padding:80px 0}.section-head{display:block}.section-head p{margin-top:12px}.facts{grid-template-columns:1fr 1fr}}
+    @media(max-width:500px){.container{width:min(var(--max),calc(100% - 28px))}.facts{grid-template-columns:1fr}.hero h1{font-size:50px}.actions .btn{width:100%}footer{display:block}footer span{display:block;margin-top:8px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
+  </style>
+</head>
+<body>
+<header><div class="container"><nav aria-label="Primary navigation"><a class="brand" href="#top">SK<span>.</span></a><ul class="links"><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul><button class="menu" aria-label="Open menu" onclick="toggleMenu()">☰</button></nav></div></header>
+<main id="top">
+<section class="hero"><div class="container"><p class="eyebrow">COMPUTER ENGINEERING · AI/ML · DSA</p><h1>Sujit Karad<br><em>building useful things with code.</em></h1><p class="lead">Computer Engineering student focused on data structures, machine learning and practical products. I enjoy turning ideas into clean, functional software.</p><div class="actions"><a class="btn primary" href="#work">View my work ↓</a><a class="btn" href="#contact">Get in touch</a></div></div></section>
+<section id="work"><div class="container"><div class="section-head"><h2>Selected work</h2><p>A few projects that show how I approach real problems—from agriculture and local mobility to learning tools.</p></div><div class="grid">
+<article class="card"><div class="number">01 / AGRITECH</div><h3>Agri Nirvana</h3><p>A farmer-focused platform exploring practical digital tools for agriculture, crop insights and smarter decisions.</p><div class="tags"><span class="tag">AI/ML</span><span class="tag">Web</span><span class="tag">AgTech</span></div></article>
+<article class="card"><div class="number">02 / MOBILITY</div><h3>Shirdi Ride</h3><p>A simple local ride-booking concept designed around transparent pricing and useful travel experiences in Shirdi.</p><div class="tags"><span class="tag">Product</span><span class="tag">Frontend</span><span class="tag">UX</span></div></article>
+<article class="card"><div class="number">03 / LEARNING</div><h3>Internship Training App</h3><p>A training platform concept for organizing internship learning and practice with a modern application stack.</p><div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">MongoDB</span></div></article>
+</div></div></section>
+<section id="about"><div class="container"><div class="about"><div><p class="eyebrow">ABOUT ME</p><h2>Learning deeply.<br>Building consistently.</h2></div><div class="about-copy"><p>I’m a Computer Engineering student who likes the intersection of problem solving and applied AI. Right now, I’m strengthening my DSA fundamentals while building a serious foundation in machine learning.</p><p>I care about readable code, simple interfaces and projects that solve an actual problem—not just demos that look good.</p><div class="facts"><div class="fact"><small>FOCUS</small><strong>DSA · AI/ML</strong></div><div class="fact"><small>LANGUAGE</small><strong>Python</strong></div><div class="fact"><small>BUILDING WITH</small><strong>React · Next.js</strong></div><div class="fact"><small>BASED IN</small><strong>India</strong></div></div></div></div></div></section>
+<section id="skills"><div class="container"><div class="section-head"><h2>Skills & toolkit</h2><p>Focused on fundamentals first, with tools chosen to turn those fundamentals into working products.</p></div><div class="grid"><div class="card"><div class="number">01 / CORE</div><h3>Problem Solving</h3><p>Arrays, strings, searching, sorting, OOP and algorithmic thinking.</p></div><div class="card"><div class="number">02 / AI</div><h3>Machine Learning</h3><p>Python, NumPy, Pandas, Matplotlib, Seaborn and a growing ML foundation.</p></div><div class="card"><div class="number">03 / BUILD</div><h3>Development</h3><p>React, Next.js, TypeScript, MongoDB, Git and modern deployment workflows.</p></div></div></div></section>
+<section id="contact"><div class="container"><div class="contact"><div><p class="eyebrow">LET'S CONNECT</p><h2>Have an idea worth building?</h2><p>I’m always open to interesting projects, internships and conversations about technology.</p></div><div class="socials"><a href="https://github.com/Sujitkarad" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="mailto:sujitkarad@example.com">Email ↗</a></div></div></div></section>
+</main>
+<footer><div class="container"><span>© <span id="year"></span> Sujit Karad</span><span>Built with HTML · CSS · JavaScript</span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();function toggleMenu(){const links=document.querySelector('.links');links.style.display=links.style.display==='flex'?'none':'flex';links.style.position='absolute';links.style.top='72px';links.style.left='0';links.style.right='0';links.style.padding='20px';links.style.background='rgba(11,13,16,.97)';links.style.flexDirection='column';links.style.borderBottom='1px solid #252a33'}</script>
+</body>
+</html>
