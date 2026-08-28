@@ -3,43 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sujit Karad — AI & Systems Engineer</title>
+  <title>Sujit Karad — AI & Software Engineer</title>
   
   <!-- SEO & Meta Tags -->
-  <meta name="description" content="Portfolio of Sujit Karad, AI Engineer specializing in Machine Learning, Deep Learning, Large Language Models, Multi-Agent Systems, and MLOps.">
-  <meta name="keywords" content="Sujit Karad, AI Engineer, Machine Learning, Deep Learning, LLM, PyTorch, Agentic AI, RAG, Three.js, Portfolio">
+  <meta name="description" content="Portfolio of Sujit Karad, AI & Software Engineer specializing in Machine Learning, Deep Learning, LLM Pipelines, and Backend Systems.">
+  <meta name="keywords" content="Sujit Karad, AI Engineer, Software Engineer, Machine Learning, PyTorch, Deep Learning, Computer Engineering">
   <meta name="author" content="Sujit Karad">
   
   <!-- OpenGraph / Social Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sujitkarad0.netlify.app/">
-  <meta property="og:title" content="Sujit Karad — AI & Systems Engineer">
-  <meta property="og:description" content="Explore neural network architectures, agentic pipelines, RAG systems, and interactive 3D visualizations.">
+  <meta property="og:title" content="Sujit Karad — AI & Software Engineer">
+  <meta property="og:description" content="Personal portfolio and engineering projects of Sujit Karad.">
   
-  <!-- Typography & Fonts -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Libraries (GSAP & Three.js) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
-    /* ---------- MODERN DESIGN SYSTEM ---------- */
+    /* ---------- CSS VARIABLES & DESIGN SYSTEM ---------- */
     :root {
-      --bg-color: #070509;
-      --accent-color: #c2a4ff;
-      --accent-color-rgb: 194, 164, 255;
-      --text-color: #eae5ec;
-      --text-muted: #8a7e93;
-      --border-color: rgba(194, 164, 255, 0.08);
-      --border-glow: rgba(194, 164, 255, 0.25);
-      --card-bg: rgba(12, 9, 15, 0.7);
-      --card-bg-hover: rgba(22, 17, 27, 0.9);
-      --font-sans: 'Geist', -apple-system, sans-serif;
+      --bg: #090d16;
+      --bg-surface: #0f172a;
+      --bg-surface-hover: #1e293b;
+      --border: #1e293b;
+      --border-focus: #3b82f6;
+      
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-light: rgba(59, 130, 246, 0.1);
+      
+      --success: #10b981;
+      --success-light: rgba(16, 185, 129, 0.12);
+      
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --vh: 100vh;
+      
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-full: 9999px;
+      
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
     }
 
     * {
@@ -50,1609 +62,917 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-color);
-      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
     }
 
     body {
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      font-family: var(--font-sans);
-      line-height: 1.5;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      user-select: none;
-      -webkit-user-select: none;
-      overflow-x: hidden;
-      position: relative;
     }
 
-    /* Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #070509;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1c1524;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent-color);
+    /* Selection */
+    ::selection {
+      background-color: var(--accent);
+      color: #ffffff;
     }
 
+    /* Links */
     a {
       color: inherit;
       text-decoration: none;
-      transition: color 0.3s ease, border-color 0.3s ease;
-    }
-    a:hover {
-      color: var(--accent-color);
-    }
-
-    /* Custom Cursor Trail */
-    .cursor-main {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 20px;
-      height: 20px;
-      border: 1.5px solid var(--accent-color);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 999999;
-      transform: translate(-50%, -50%);
-      transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
-      mix-blend-mode: screen;
-      display: none;
-    }
-    .cursor-dot {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 4px;
-      background-color: var(--accent-color);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 999999;
-      transform: translate(-50%, -50%);
-      display: none;
-    }
-    @media (min-width: 1025px) {
-      body { cursor: none; }
-      .cursor-main, .cursor-dot { display: block; }
-    }
-    .cursor-hover {
-      width: 40px;
-      height: 40px;
-      background-color: rgba(194, 164, 255, 0.08);
-      border-color: rgba(194, 164, 255, 0.6);
-      box-shadow: 0 0 15px rgba(194, 164, 255, 0.15);
-    }
-
-    /* Background Gradients */
-    #bg-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: -1;
-      opacity: 0.6;
-    }
-    .glow-blob {
-      position: fixed;
-      width: 700px;
-      height: 700px;
-      border-radius: 50%;
-      filter: blur(140px);
-      pointer-events: none;
-      z-index: -2;
-      opacity: 0.12;
-    }
-    .glow-blob-1 {
-      top: -300px;
-      left: -200px;
-      background: radial-gradient(circle, rgba(194, 164, 255, 0.35) 0%, rgba(7, 5, 9, 0) 70%);
-    }
-    .glow-blob-2 {
-      bottom: -300px;
-      right: -200px;
-      background: radial-gradient(circle, rgba(168, 124, 255, 0.3) 0%, rgba(7, 5, 9, 0) 70%);
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .container {
       width: 100%;
-      max-width: 1240px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* ---------- LOADING SCREEN ---------- */
-    .loading-screen {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background-color: #eae5ec;
-      z-index: 9999999;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      transition: opacity 0.8s cubic-bezier(0.77, 0, 0.175, 1);
-    }
-    .loading-header {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 30px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #0b080c;
-    }
-    .loader-title {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      text-transform: uppercase;
-      font-family: var(--font-mono);
-    }
-    .loaderGame {
-      display: flex;
-      align-items: center;
-    }
-    .loaderGame-container {
-      width: 80px;
-      height: 40px;
-      border: 1px dashed rgba(0, 0, 0, 0.15);
-      position: relative;
-      border-radius: 4px;
-    }
-    .loaderGame-paddle {
-      width: 3px;
-      height: 14px;
-      background-color: #0b080c;
-      position: absolute;
-    }
-    .loaderGame-paddle.left {
-      left: 4px;
-      top: 13px;
-      animation: paddleLeft 3s ease-in-out infinite;
-    }
-    .loaderGame-paddle.right {
-      right: 4px;
-      top: 13px;
-      animation: paddleRight 3s ease-in-out infinite;
-    }
-    .loaderGame-ball {
-      width: 4px;
-      height: 4px;
-      background-color: #a87cff;
-      border-radius: 50%;
-      position: absolute;
-      top: 18px;
-      left: 38px;
-      animation: ballBounce 3s linear infinite;
-    }
-
-    @keyframes paddleLeft {
-      0%, 100% { top: 13px; }
-      20% { top: 4px; }
-      50% { top: 22px; }
-      75% { top: 9px; }
-    }
-    @keyframes paddleRight {
-      0%, 100% { top: 18px; }
-      30% { top: 8px; }
-      60% { top: 22px; }
-      80% { top: 5px; }
-    }
-    @keyframes ballBounce {
-      0% { top: 18px; left: 38px; }
-      25% { top: 7px; left: 8px; }
-      50% { top: 24px; left: 68px; }
-      75% { top: 11px; left: 8px; }
-      100% { top: 18px; left: 38px; }
-    }
-
-    .loading-marquee {
-      position: absolute;
-      top: 50%;
-      left: 0;
-      width: 100vw;
-      transform: translateY(-50%);
-      overflow: hidden;
-      white-space: nowrap;
-      pointer-events: none;
-      z-index: 1;
-    }
-    .marquee-content {
-      display: inline-block;
-      font-size: clamp(60px, 12vw, 150px);
-      font-weight: 900;
-      text-transform: uppercase;
-      color: rgba(11, 8, 12, 0.035);
-      animation: marqueeScroll 25s linear infinite;
-    }
-    .marquee-content span {
-      padding: 0 4vw;
-      position: relative;
-    }
-    .marquee-content span::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      right: 0;
-      width: 12px;
-      height: 12px;
-      background-color: rgba(11, 8, 12, 0.035);
-      border-radius: 50%;
-      transform: translateY(-50%) translateX(50%);
-    }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .loading-wrap {
-      position: relative;
-      z-index: 9;
-      padding: 4px;
-      border-radius: 100px;
-      background-color: #000;
-      overflow: hidden;
-      cursor: pointer;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-      transition: width 0.8s cubic-bezier(0.77, 0, 0.175, 1), height 0.8s cubic-bezier(0.77, 0, 0.175, 1), border-radius 0.8s;
-      width: 220px;
-      height: 76px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .loading-hover {
-      background-color: #a87cff;
-      width: 160px;
-      height: 100px;
-      position: absolute;
-      top: var(--mouse-y, 0px);
-      left: var(--mouse-x, 0px);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      filter: blur(25px);
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      pointer-events: none;
-    }
-    .loading-wrap:hover .loading-hover { opacity: 1; }
-    .loading-button {
-      width: 100%;
-      height: 100%;
-      background-color: #000;
-      border-radius: 100px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      z-index: 2;
-      overflow: hidden;
-    }
-    .loading-container {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .loading-content {
-      font-weight: 300;
-      opacity: 0.85;
-      font-family: var(--font-mono);
-    }
-    .loading-box {
-      width: 10px;
-      height: 18px;
-      background-color: #fff;
-      animation: blink 1s linear infinite;
-    }
-    .loading-content2 {
-      display: none;
-      font-weight: 700;
-      letter-spacing: 2px;
-    }
-    .loading-wrap.ready { width: 240px; }
-    .loading-wrap.ready .loading-container { display: none; }
-    .loading-wrap.ready .loading-content2 { display: block; }
-
-    .loading-wrap.loading-clicked {
-      width: 300vw;
-      height: 300vw;
-      border-radius: 50%;
-      background-color: var(--bg-color);
-      transform: scale(1);
-      box-shadow: none;
-      pointer-events: none;
-      transition: width 1.2s cubic-bezier(0.645, 0.045, 0.355, 1), height 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
-    }
-    .loading-wrap.loading-clicked .loading-button {
-      background-color: transparent;
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
     /* ---------- NAVIGATION BAR ---------- */
-    nav {
-      position: fixed;
+    header.navbar {
+      position: sticky;
       top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 100;
-      background: rgba(7, 5, 9, 0.75);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-color);
-      transform: translateY(-100%);
-      opacity: 0;
-      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s;
+      z-index: 50;
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    nav.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-    nav .container {
+
+    .nav-wrapper {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
+      height: 68px;
     }
+
     .nav-brand {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: -0.5px;
-    }
-    .nav-brand .dot {
-      color: var(--accent-color);
-    }
-    .nav-right {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.3px;
     }
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
-    .nav-links a {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-muted);
-      position: relative;
-    }
-    .nav-links a:hover { color: var(--accent-color); }
-    .nav-links a::before {
-      content: "./";
-      color: rgba(194, 164, 255, 0.3);
-    }
-    .btn-nav-resume {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--bg-color);
-      background: var(--accent-color);
-      padding: 6px 14px;
-      border-radius: 6px;
-      transition: transform 0.2s, box-shadow 0.2s;
+
+    .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-    .btn-nav-resume:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 15px var(--border-glow);
-      color: var(--bg-color);
-    }
-
-    /* ---------- MAIN WRAPPER ---------- */
-    main {
-      opacity: 0;
-      transition: opacity 1s ease-in-out;
-      padding-top: 70px;
-    }
-    main.show { opacity: 1; }
-
-    /* ---------- SECTION HEADERS ---------- */
-    section {
-      padding: 110px 0;
-      border-bottom: 1px solid var(--border-color);
-      position: relative;
-    }
-    .section-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--accent-color);
-      letter-spacing: 3px;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      opacity: 0.8;
-    }
-    h2.section-title {
-      font-size: clamp(32px, 4.5vw, 46px);
+      font-size: 12px;
       font-weight: 500;
-      letter-spacing: -1.5px;
-      margin-bottom: 60px;
-      text-transform: uppercase;
+      color: var(--success);
+      background: var(--success-light);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(16, 185, 129, 0.25);
     }
-    h2.section-title span {
-      color: var(--accent-color);
-      font-weight: 300;
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--success);
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-resume {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent);
+      padding: 7px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-resume:hover {
+      background: var(--accent-hover);
     }
 
     /* ---------- HERO SECTION ---------- */
-    header.hero {
-      min-height: calc(100vh - 70px);
-      display: flex;
+    section.hero {
+      padding: 90px 0 70px;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
       align-items: center;
-      padding: 40px 0;
-    }
-    header.hero .container {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 50px;
-      align-items: center;
-    }
-    .hero-text-in {
-      max-width: 620px;
-    }
-    .eyebrow {
+      gap: 8px;
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent-color);
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-light);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      margin-bottom: 20px;
     }
+
     h1.hero-title {
-      font-size: clamp(40px, 5.5vw, 68px);
+      font-size: clamp(38px, 5vw, 54px);
       font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -2.5px;
+      letter-spacing: -1.2px;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    h2.hero-subtitle {
+      font-size: clamp(18px, 2.5vw, 22px);
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.4;
       margin-bottom: 24px;
-      text-transform: uppercase;
     }
-    h1.hero-title span.accent {
-      color: var(--accent-color);
-      display: block;
-      font-weight: 300;
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 32px;
     }
-    .hero-subtitle {
-      color: var(--text-color);
-      font-size: 18px;
-      line-height: 1.5;
-      margin-bottom: 24px;
-      font-weight: 400;
-      opacity: 0.95;
+
+    .hero-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
     }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+    }
+
+    .hero-meta-item svg {
+      color: var(--text-muted);
+    }
+
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 28px;
     }
-    .hero-btn {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 10px 20px;
-      border-radius: 8px;
+
+    .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: var(--radius-md);
       transition: all 0.2s ease;
       cursor: pointer;
     }
-    .hero-btn.primary {
-      background: var(--accent-color);
-      color: var(--bg-color);
-      box-shadow: 0 0 20px rgba(194, 164, 255, 0.2);
-    }
-    .hero-btn.primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 30px rgba(194, 164, 255, 0.4);
-      color: var(--bg-color);
-    }
-    .hero-btn.secondary {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      color: var(--text-color);
-    }
-    .hero-btn.secondary:hover {
-      border-color: var(--accent-color);
-      color: var(--accent-color);
-      transform: translateY(-2px);
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid transparent;
     }
 
-    .now-building {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 32px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-    }
-    .now-building-dot {
-      width: 8px;
-      height: 8px;
-      background-color: #4FBF6B;
-      border-radius: 50%;
-      box-shadow: 0 0 10px #4FBF6B;
-      animation: pulseDot 2s infinite;
-    }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 1; }
-    }
-    .now-building-text {
-      color: var(--text-muted);
-    }
-    .now-building-target {
-      color: var(--accent-color);
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
     }
 
-    /* Terminal */
-    .terminal {
-      background: rgba(10, 7, 13, 0.85);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
     }
-    .term-bar {
-      background: rgba(18, 13, 23, 0.9);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid var(--border-color);
+
+    .btn-secondary:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--text-muted);
+      transform: translateY(-1px);
     }
-    .term-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
+
+    /* ---------- SECTION LAYOUT ---------- */
+    section {
+      padding: 70px 0;
+      border-top: 1px solid var(--border);
     }
-    .term-dot.r { background: #ff5f56; }
-    .term-dot.y { background: #ffbd2e; }
-    .term-dot.g { background: #27c93f; }
-    .term-title {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-left: 6px;
+
+    .section-header {
+      margin-bottom: 40px;
     }
-    .term-body {
-      padding: 14px;
+
+    .section-label {
       font-family: var(--font-mono);
       font-size: 12px;
-      min-height: 90px;
-      max-height: 140px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .term-line { line-height: 1.4; }
-    .term-line .prompt { color: #8ae0a4; }
-    .term-line .path { color: var(--accent-color); }
-    .term-line.out { color: var(--text-muted); }
-    .term-line.out.success { color: #8ae0a4; }
-    .term-line.out.err { color: #ff6b6b; }
-    .term-input-row {
-      display: flex;
-      align-items: center;
-      padding: 8px 14px 12px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      gap: 8px;
-    }
-    .term-input-row input {
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      flex: 1;
-    }
-    .term-hint {
-      padding: 0 14px 10px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--text-muted);
-      opacity: 0.7;
-    }
-    .term-hint kbd {
-      background: rgba(194, 164, 255, 0.1);
-      padding: 1px 4px;
-      border-radius: 3px;
-      color: var(--accent-color);
-    }
-
-    /* 3D Visual & Token Monitor */
-    .hero-visual-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      width: 100%;
-    }
-    .canvas3d-wrapper {
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      height: 380px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-    }
-    #canvas3d-container {
-      width: 100%;
-      height: 100%;
-      cursor: crosshair;
-    }
-    .model-inference-monitor {
-      background: rgba(10, 7, 13, 0.85);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      height: 120px;
-      overflow-y: hidden;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      color: var(--text-muted);
-    }
-    .monitor-title {
-      font-weight: 700;
-      color: var(--accent-color);
-      margin-bottom: 2px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .monitor-line-stream {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .monitor-line {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .monitor-line.green { color: #8ae0a4; }
-    .monitor-line.purple { color: var(--accent-color); }
-
-    /* ---------- PROFILE / ABOUT ---------- */
-    .profile-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
-    }
-    .profile-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 36px;
-      transition: border-color 0.3s;
-    }
-    .profile-card:hover {
-      border-color: var(--border-glow);
-    }
-    .profile-card h3 {
-      font-size: 20px;
       font-weight: 600;
-      margin-bottom: 18px;
-      color: #fff;
-    }
-    .profile-text p {
-      color: var(--text-muted);
-      font-size: 14.5px;
-      line-height: 1.7;
-      margin-bottom: 14px;
-    }
-    .kg-visual {
-      position: relative;
-      height: 220px;
-      border: 1px dashed var(--border-color);
-      border-radius: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-around;
-      align-items: center;
-      padding: 20px;
-    }
-    .kg-lines-svg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-    .kg-visual-node {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-color);
-      background: rgba(194, 164, 255, 0.08);
-      border: 1px solid var(--border-color);
-      padding: 6px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.2s;
-      z-index: 2;
-    }
-    .kg-visual-node:hover {
-      background: var(--accent-color);
-      color: var(--bg-color);
-      transform: scale(1.05);
-    }
-
-    /* ---------- CAPABILITY RADAR ---------- */
-    .radar-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: center;
-    }
-    .radar-svg-wrap {
-      display: flex;
-      justify-content: center;
-    }
-    .radar-svg {
-      width: 100%;
-      max-width: 380px;
-      height: auto;
-    }
-    .radar-quadrant-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      fill: var(--text-muted);
-      letter-spacing: 1px;
-    }
-    .radar-dot {
-      fill: var(--accent-color);
-      cursor: pointer;
-      transition: r 0.2s, fill 0.2s;
-    }
-    .radar-dot:hover {
-      r: 8;
-      fill: #fff;
-    }
-    .radar-info-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 36px;
-      min-height: 240px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .radar-info-empty {
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-    .radar-info-content { display: none; }
-    .radar-info-title {
-      font-size: 24px;
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 6px;
-    }
-    .radar-info-category {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--accent-color);
-      letter-spacing: 1.5px;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 8px;
     }
-    .radar-info-desc {
-      color: var(--text-muted);
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+    }
+
+    /* ---------- ABOUT SECTION ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+    }
+
+    .about-text p {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .about-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .about-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .about-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
       font-size: 14px;
-      line-height: 1.6;
-      margin-bottom: 20px;
+      color: var(--text-secondary);
+      line-height: 1.5;
     }
-    .radar-info-tags {
+
+    .about-list li svg {
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* ---------- SKILLS SECTION ---------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .skill-category {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: border-color 0.2s ease;
+    }
+
+    .skill-category:hover {
+      border-color: var(--border-focus);
+    }
+
+    .skill-cat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .skill-cat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .skill-cat-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .skill-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    /* ---------- FEATURED PROJECTS ---------- */
-    .projects-list {
+    .skill-pill {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: var(--radius-md);
+      transition: all 0.2s ease;
+    }
+
+    .skill-category:hover .skill-pill {
+      color: var(--text-primary);
+    }
+
+    /* ---------- PROJECTS SECTION ---------- */
+    .projects-grid {
       display: flex;
       flex-direction: column;
-      gap: 40px;
+      gap: 32px;
     }
+
     .project-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 40px;
-      transition: border-color 0.3s;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      transition: border-color 0.2s ease;
     }
+
     .project-card:hover {
-      border-color: var(--border-glow);
+      border-color: var(--border-focus);
     }
+
     .project-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 16px;
       flex-wrap: wrap;
       gap: 10px;
+      margin-bottom: 16px;
     }
+
     .project-title {
-      font-size: 24px;
-      font-weight: 600;
-      color: #fff;
-    }
-    .project-meta {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--accent-color);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-    }
-    .project-grid-inner {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 30px;
-    }
-    .project-section-subtitle {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--accent-color);
-      margin-bottom: 6px;
-    }
-    .project-text {
-      color: var(--text-muted);
-      font-size: 14px;
-      line-height: 1.6;
-      margin-bottom: 18px;
-    }
-    .project-metrics {
-      display: flex;
-      gap: 24px;
-      margin-bottom: 24px;
-    }
-    .project-metric-val {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
-      color: #fff;
+      color: var(--text-primary);
+    }
+
+    .project-role {
       font-family: var(--font-mono);
-      display: block;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
     }
-    .project-metric-lbl {
-      font-size: 10px;
-      color: var(--text-muted);
+
+    .project-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .project-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      background: rgba(9, 13, 22, 0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .highlight-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .highlight-title {
+      font-size: 11px;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
     }
-    .project-links {
+
+    .highlight-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .project-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 6px;
     }
-    .project-btn {
+
+    .project-tag {
       font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 8px 16px;
-      border-radius: 6px;
-      background: rgba(194, 164, 255, 0.08);
-      border: 1px solid var(--border-color);
+      font-size: 11.5px;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .project-link-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: var(--text-color);
-      transition: all 0.2s;
-    }
-    .project-btn:hover {
-      background: var(--accent-color);
-      color: var(--bg-color);
-      border-color: var(--accent-color);
-    }
-    .project-arch {
-      background: rgba(5, 3, 6, 0.9);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 20px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: #8ae0a4;
-      white-space: pre;
-      overflow-x: auto;
-      line-height: 1.5;
-    }
-
-    /* ---------- EXPERIMENTS ---------- */
-    .experiments-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .exp-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 28px;
-      transition: border-color 0.3s;
-    }
-    .exp-card:hover {
-      border-color: var(--border-glow);
-    }
-    .exp-date {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--accent-color);
-      margin-bottom: 8px;
-    }
-    .exp-title {
-      font-size: 18px;
+      font-size: 13px;
       font-weight: 600;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-    .exp-desc {
-      color: var(--text-muted);
-      font-size: 13.5px;
-      line-height: 1.6;
-      margin-bottom: 18px;
-    }
-    .exp-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .exp-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--accent-color);
-      background: rgba(194, 164, 255, 0.06);
-      padding: 2px 8px;
-      border-radius: 4px;
+      color: var(--text-primary);
+      background: var(--bg-surface-hover);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: var(--radius-md);
     }
 
-    /* ---------- STATS & HEATMAP ---------- */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: 30px;
+    .project-link-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
     }
-    .stats-left {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    .stat-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .stat-val {
-      font-size: 36px;
-      font-weight: 700;
-      color: #fff;
-      font-family: var(--font-mono);
-      line-height: 1.1;
-      margin-bottom: 4px;
-    }
-    .stat-lbl {
-      font-size: 11px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-    .stats-right {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 30px;
+
+    /* ---------- EDUCATION & EXPERIENCE ---------- */
+    .timeline {
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
-    .stats-header-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .stats-title-inner {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--accent-color);
-      font-weight: 600;
-    }
-    .heatmap-scroll {
-      overflow-x: auto;
-      width: 100%;
-    }
-    .heatmap-grid {
-      display: grid;
-      grid-auto-flow: column;
-      grid-template-rows: repeat(7, 10px);
-      gap: 3px;
-      padding-bottom: 10px;
-      width: max-content;
-    }
-    .heatmap-cell {
-      width: 10px;
-      height: 10px;
-      background-color: #110d17;
-      border-radius: 1.5px;
-      cursor: pointer;
-      position: relative;
-    }
-    .heatmap-cell:hover {
-      outline: 1px solid var(--accent-color);
-    }
-    .heatmap-level-1 { background-color: #271a38; }
-    .heatmap-level-2 { background-color: #4c326e; }
-    .heatmap-level-3 { background-color: #7f55b5; }
-    .heatmap-level-4 { background-color: var(--accent-color); }
-    .heatmap-tooltip {
-      position: absolute;
-      bottom: 100%;
-      left: 50%;
-      transform: translateX(-50%) translateY(-5px);
-      background: #000;
-      color: #fff;
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-size: 9px;
-      white-space: nowrap;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s;
-      z-index: 10;
-      border: 1px solid var(--border-color);
-    }
-    .heatmap-cell:hover .heatmap-tooltip { opacity: 1; }
 
-    /* ---------- ROADMAP ---------- */
-    .roadmap-timeline {
-      position: relative;
-      max-width: 900px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 40px;
-    }
-    .roadmap-timeline::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 1px;
-      height: 100%;
-      background: var(--border-color);
-    }
-    .roadmap-node {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-      position: relative;
-    }
-    .roadmap-node:nth-child(even) .roadmap-content-wrap { grid-column: 2; }
-    .roadmap-node:nth-child(even) .roadmap-meta-wrap {
-      grid-column: 1;
-      grid-row: 1;
-      text-align: right;
-    }
-    .roadmap-dot-center {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background-color: var(--bg-color);
-      border: 2px solid var(--accent-color);
-      box-shadow: 0 0 8px var(--accent-color);
-      z-index: 2;
-    }
-    .roadmap-node.active .roadmap-dot-center {
-      background-color: var(--accent-color);
-    }
-    .roadmap-content-wrap {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 24px;
-      transition: border-color 0.3s;
-    }
-    .roadmap-content-wrap:hover {
-      border-color: var(--border-glow);
-    }
-    .roadmap-content-wrap h3 {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #fff;
-    }
-    .roadmap-content-wrap p {
-      color: var(--text-muted);
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
-    .roadmap-meta-wrap {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--accent-color);
-      font-weight: 600;
-    }
-
-    /* ---------- MILESTONES ---------- */
-    .experience-timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    .timeline-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 24px 30px;
+    .timeline-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
     }
-    .timeline-left {
-      display: flex;
-      flex-direction: column;
-    }
-    .timeline-role {
-      font-size: 18px;
+
+    .timeline-left h3 {
+      font-size: 17px;
       font-weight: 600;
-      color: #fff;
-    }
-    .timeline-org {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-    .timeline-right {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent-color);
-      background: rgba(194, 164, 255, 0.05);
-      border: 1px solid var(--border-color);
-      padding: 4px 12px;
-      border-radius: 4px;
+      margin-bottom: 4px;
     }
 
-    /* ---------- CONTACT ---------- */
-    .contact-container {
+    .timeline-left p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .timeline-period {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+    }
+
+    /* ---------- CONTACT SECTION ---------- */
+    .contact-wrapper {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: start;
+      gap: 40px;
+      align-items: center;
     }
-    .contact-left h3 {
-      font-size: 32px;
-      font-weight: 600;
-      letter-spacing: -1px;
-      margin-bottom: 20px;
+
+    .contact-info h3 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
     }
-    .contact-left p {
-      color: var(--text-muted);
+
+    .contact-info p {
       font-size: 15px;
-      line-height: 1.6;
-      margin-bottom: 30px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 24px;
     }
+
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
     }
+
     .contact-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 20px 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
       display: flex;
       align-items: center;
-      gap: 20px;
-      transition: all 0.3s ease;
+      gap: 16px;
+      transition: all 0.2s ease;
     }
+
     .contact-card:hover {
-      border-color: var(--border-glow);
-      transform: translateX(4px);
+      border-color: var(--border-focus);
+      background: var(--bg-surface-hover);
+      transform: translateX(3px);
     }
-    .contact-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      background: rgba(194, 164, 255, 0.06);
+
+    .contact-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--accent-light);
       display: flex;
-      justify-content: center;
       align-items: center;
-      color: var(--accent-color);
-      font-size: 18px;
-      font-family: var(--font-mono);
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
     }
-    .contact-info h4 {
+
+    .contact-card-text h4 {
       font-size: 11px;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 0.5px;
       color: var(--text-muted);
       margin-bottom: 2px;
-      font-family: var(--font-mono);
     }
-    .contact-info p {
-      font-size: 14.5px;
+
+    .contact-card-text p {
+      font-size: 14px;
       font-weight: 500;
+      color: var(--text-primary);
+      margin: 0;
     }
 
     /* ---------- FOOTER ---------- */
     footer {
-      padding: 60px 0;
-      border-top: 1px solid var(--border-color);
-      background: rgba(5, 3, 6, 0.95);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-muted);
-      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.95);
     }
-    footer .container {
+
+    .footer-wrapper {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
     }
+
     .footer-links {
       display: flex;
-      gap: 24px;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
     }
 
     /* ---------- RESPONSIVENESS ---------- */
-    @media (max-width: 991px) {
-      header.hero .container {
+    @media (max-width: 860px) {
+      .about-grid, .skills-grid, .contact-wrapper {
         grid-template-columns: 1fr;
-        gap: 50px;
       }
-      .profile-grid, .radar-container, .project-grid-inner, .stats-grid, .contact-container {
+      .project-highlights {
         grid-template-columns: 1fr;
       }
     }
-    @media (max-width: 768px) {
-      section { padding: 70px 0; }
-      .experiments-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .roadmap-timeline::before { left: 20px; }
-      .roadmap-node {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding-left: 40px;
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
       }
-      .roadmap-node:nth-child(even) .roadmap-content-wrap { grid-column: 1; }
-      .roadmap-node:nth-child(even) .roadmap-meta-wrap { grid-column: 1; text-align: left; }
-      .roadmap-dot-center { left: 20px; }
-    }
-    @media (max-width: 480px) {
-      .stats-left { grid-template-columns: 1fr; }
+      section.hero {
+        padding: 60px 0 40px;
+      }
+      section {
+        padding: 50px 0;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Custom Cursor Trail -->
-  <div class="cursor-main"></div>
-  <div class="cursor-dot"></div>
-
-  <!-- Background Layer -->
-  <canvas id="bg-canvas"></canvas>
-  <div class="glow-blob glow-blob-1"></div>
-  <div class="glow-blob glow-blob-2"></div>
-
-  <!-- 1. LOADING SCREEN -->
-  <div class="loading-screen" id="loader">
-    <div class="loading-header">
-      <div class="loader-title">Sujit Karad</div>
-      <div class="loaderGame" id="loader-game">
-        <div class="loaderGame-container">
-          <div class="loaderGame-paddle left"></div>
-          <div class="loaderGame-paddle right"></div>
-          <div class="loaderGame-ball"></div>
-        </div>
-      </div>
-    </div>
-    
-    <div class="loading-marquee">
-      <div class="marquee-content">
-        <span>AGENTIC WORKFLOWS</span>
-        <span>MODEL INFERENCE</span>
-        <span>FINE TUNING</span>
-        <span>RETRIEVAL AUGMENTED GENERATION</span>
-        <span>DEEP LEARNING</span>
-      </div>
-    </div>
-
-    <div class="loading-wrap" id="loader-button-wrap">
-      <div class="loading-hover" id="loader-glow"></div>
-      <div class="loading-button" id="loader-btn">
-        <div class="loading-container">
-          <div class="loading-content">Initializing <span id="load-pct">0</span>%</div>
-          <div class="loading-box"></div>
-        </div>
-        <div class="loading-content2">Enter Portal</div>
-      </div>
-    </div>
-  </div>
-
   <!-- NAVIGATION BAR -->
-  <nav id="nav-bar">
-    <div class="container">
-      <div class="nav-brand">sujit<span class="dot">.</span>ai</div>
-      <div class="nav-right">
-        <ul class="nav-links">
-          <li><a href="#about">profile</a></li>
-          <li><a href="#radar">radar</a></li>
-          <li><a href="#projects">projects</a></li>
-          <li><a href="#experiments">experiments</a></li>
-          <li><a href="#stats">metrics</a></li>
-          <li><a href="#roadmap">roadmap</a></li>
-          <li><a href="#contact">contact</a></li>
-        </ul>
-        <a href="#contact" class="btn-nav-resume">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="#" class="nav-brand">
+        <span>Sujit Karad</span>
+        <span class="status-badge">
+          <span class="status-dot"></span>
+          Available for Roles
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn-resume">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           Resume
         </a>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- MAIN PORTFOLIO BODY -->
-  <main id="main-content">
-    
+  <main>
     <!-- HERO SECTION -->
-    <header class="hero">
+    <section class="hero">
       <div class="container">
-        <div class="hero-text">
-          <div class="hero-text-in">
-            <span class="eyebrow">// neural_core.init()</span>
-            <h1 class="hero-title">Sujit Karad<span class="accent">AI Engineer</span></h1>
-            <p class="hero-subtitle">Engineering high-performance AI systems using Deep Learning, Large Language Models, Multi-Agent Workflows, and Edge Inference.</p>
-            
-            <div class="hero-actions">
-              <a href="#projects" class="hero-btn primary">
-                Explore Projects
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              </a>
-              <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="hero-btn secondary">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                GitHub
-              </a>
-              <a href="https://www.linkedin.com/in/sujit-karad-692b06370" target="_blank" rel="noopener noreferrer" class="hero-btn secondary">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                LinkedIn
-              </a>
-            </div>
-
-            <div class="now-building">
-              <div class="now-building-dot"></div>
-              <span class="now-building-text">Now Building:</span>
-              <span class="now-building-target" id="building-target">Multi-Agent RAG Orchestration</span>
-            </div>
-
-            <!-- Terminal -->
-            <div class="terminal">
-              <div class="term-bar">
-                <span class="term-dot r"></span>
-                <span class="term-dot y"></span>
-                <span class="term-dot g"></span>
-                <p class="term-title">sujit@inference-core — zsh</p>
-              </div>
-              <div class="term-body" id="term-body" aria-live="polite">
-                <!-- Boot sequence builds here -->
-              </div>
-              <div class="term-input-row">
-                <span class="prompt">sujit@inference-core</span><span class="path">:~$</span>
-                <input id="term-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command input" placeholder="type a command…">
-              </div>
-              <p class="term-hint">commands: <kbd>help</kbd> · <kbd>about</kbd> · <kbd>skills</kbd> · <kbd>projects</kbd> · <kbd>clear</kbd></p>
-            </div>
-
+        <div class="hero-content">
+          <div class="hero-tag">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Computer Engineering Undergraduate & AI Engineer
           </div>
-        </div>
-        
-        <!-- 3D Neural Net Visual -->
-        <div class="hero-visual-panel">
-          <div class="canvas3d-wrapper">
-            <div id="canvas3d-container"></div>
-          </div>
-          <!-- Token Stream Box -->
-          <div class="model-inference-monitor">
-            <div class="monitor-title">
-              <span>LIVE INFERENCE LOGS</span>
-              <span id="monitor-fps">FPS: 60</span>
+
+          <h1 class="hero-title">Engineering Intelligent Systems & Scalable ML Architectures</h1>
+          
+          <h2 class="hero-subtitle">
+            Specializing in Deep Learning, Large Language Models (LLMs), Agentic RAG Pipelines, and MLOps.
+          </h2>
+
+          <p class="hero-desc">
+            Computer Engineering student at Sanjivani College of Engineering (SPPU) focused on building production-grade AI pipelines, optimizing deep neural network inferences, and engineering zero-dependency backend systems.
+          </p>
+
+          <div class="hero-meta-grid">
+            <div class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+              Sanjivani College of Engineering, SPPU
             </div>
-            <div class="monitor-line-stream" id="monitor-stream"></div>
+            <div class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Maharashtra, India
+            </div>
+            <div class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              PyTorch · LangChain · Python · C++
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              View Featured Projects
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/sujit-karad-692b06370" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              LinkedIn
+            </a>
           </div>
         </div>
       </div>
-    </header>
+    </section>
 
-    <!-- ABOUT / PROFILE SECTION -->
+    <!-- ABOUT SECTION -->
     <section id="about">
       <div class="container">
-        <p class="section-label">01</p>
-        <h2 class="section-title">profile<span>( )</span></h2>
-        <div class="profile-grid">
-          <div class="profile-card">
-            <h3>Mission & Perspective</h3>
-            <div class="profile-text">
-              <p>I am a Computer Engineering student at Sanjivani College of Engineering, specializing in machine learning systems, deep learning architectures, and agentic workflows.</p>
-              <p>My objective is to construct production-grade AI pipelines that scale seamlessly—optimizing model weights, building custom retrieval augmentations, and engineering memory-efficient edge inferencing engines.</p>
-              <p>I spend my time testing transformer architectures, implementing research papers, developing zero-dependency CLI utilities, and accelerating hardware pipelines with CUDA & ONNX.</p>
-            </div>
+        <div class="section-header">
+          <p class="section-label">01. Overview</p>
+          <h2 class="section-title">About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              I am an engineering student pursuing my Bachelor of Engineering in Computer Engineering at Sanjivani College of Engineering, Savitribai Phule Pune University. My core academic and technical focus centers on the intersection of deep learning architectures, Large Language Model orchestration, and systems performance.
+            </p>
+            <p>
+              I am dedicated to engineering production-grade software solutions rather than surface-level wrappers. I actively dissect model weight quantizations, build graph-augmented retrieval pipelines (Graph RAG), implement custom neural architectures from scratch, and develop high-throughput APIs.
+            </p>
           </div>
-          
-          <!-- Knowledge Base Graph -->
-          <div class="profile-card">
-            <h3>Knowledge Base Connections</h3>
-            <div class="kg-visual" id="kg-container">
-              <svg class="kg-lines-svg" id="kg-svg"></svg>
-              <div class="kg-visual-node node-1" data-desc="PyTorch, CNNs, Custom Dense Layers, Backpropagation Optimization">Deep Learning</div>
-              <div class="kg-visual-node node-2" data-desc="Transformers, Fine-Tuning, Quantization, Tokenizer Construction">NLP & LLMs</div>
-              <div class="kg-visual-node node-3" data-desc="Neo4j Graph Databases, Vector Indexing, Hybrid Context Routing">RAG Pipelines</div>
-              <div class="kg-visual-node node-4" data-desc="CrewAI, LangChain, Multi-agent delegation, Task Orchestration">Agentic AI</div>
-              <div class="kg-visual-node node-5" data-desc="Docker, Local Model Serving (vLLM, Ollama), FastAPI">MLOps & Serving</div>
-              <div class="kg-visual-node node-6" data-desc="Linux Shell Pipelines, C++ Inference, CUDA Optimization">Systems & CLI</div>
-            </div>
-            <div style="margin-top: 15px; min-height: 40px; font-family: var(--font-mono); font-size: 12px; color: var(--accent-color);" id="kg-details">
-              Hover over nodes to explore connection details.
-            </div>
+
+          <div class="about-card">
+            <h3>Key Focus Areas</h3>
+            <ul class="about-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Agentic AI & RAG</strong>: Multi-agent orchestration, Neo4j knowledge graphs, and hybrid semantic vector search.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Model Optimization</strong>: INT8/FP16 quantization, ONNX Runtime, and edge acceleration.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Backend & Systems</strong>: High-throughput FastAPI services, Dockerization, and zero-dependency tooling.</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE SKILL RADAR SECTION -->
-    <section id="radar">
+    <!-- SKILLS SECTION -->
+    <section id="skills">
       <div class="container">
-        <p class="section-label">02</p>
-        <h2 class="section-title">capability radar<span>( )</span></h2>
-        
-        <div class="radar-container">
-          <div class="radar-svg-wrap">
-            <svg class="radar-svg" viewBox="0 0 400 400" id="radar-svg-elem">
-              <!-- Rings -->
-              <circle cx="200" cy="200" r="180" fill="none" stroke="rgba(194, 164, 255, 0.05)" stroke-width="1.5"/>
-              <circle cx="200" cy="200" r="130" fill="none" stroke="rgba(194, 164, 255, 0.08)" stroke-width="1.5"/>
-              <circle cx="200" cy="200" r="80" fill="none" stroke="rgba(194, 164, 255, 0.12)" stroke-width="1.5"/>
-              <circle cx="200" cy="200" r="30" fill="none" stroke="rgba(194, 164, 255, 0.16)" stroke-width="1.5"/>
-              
-              <!-- Quadrants -->
-              <line x1="200" y1="20" x2="200" y2="380" stroke="rgba(194, 164, 255, 0.1)" stroke-width="1"/>
-              <line x1="20" y1="200" x2="380" y2="200" stroke="rgba(194, 164, 255, 0.1)" stroke-width="1"/>
-              
-              <!-- Quadrant Labels -->
-              <text x="210" y="35" class="radar-quadrant-label">I. ML & DEEP LEARNING</text>
-              <text x="210" y="375" class="radar-quadrant-label">II. NLP & LLM SYSTEMS</text>
-              <text x="25" y="35" class="radar-quadrant-label">IV. INFRA & MLOPS</text>
-              <text x="25" y="375" class="radar-quadrant-label">III. AGENTIC & RAG</text>
-            </svg>
-          </div>
-          
-          <div class="radar-info-card" id="radar-info-card">
-            <div class="radar-info-empty" id="radar-empty-message">
-              Click/Hover over a technology point on the radar grid to inspect technical proficiency.
-            </div>
-            <div class="radar-info-content" id="radar-info-content">
-              <h3 class="radar-info-title" id="rad-title">PyTorch</h3>
-              <div class="radar-info-category" id="rad-cat">DEEP LEARNING FRAMEWORK</div>
-              <p class="radar-info-desc" id="rad-desc">Core tool for model development, custom layer configurations, backpropagation mapping, and pipeline optimization.</p>
-              <div class="radar-info-tags" id="rad-tags">
-                <span class="exp-tag">Model Design</span>
-                <span class="exp-tag">Training</span>
+        <div class="section-header">
+          <p class="section-label">02. Capabilities</p>
+          <h2 class="section-title">Technical Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <!-- ML & Deep Learning -->
+          <div class="skill-category">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
               </div>
+              <h3 class="skill-cat-title">Machine Learning & Deep Learning</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-pill">PyTorch</span>
+              <span class="skill-pill">TensorFlow</span>
+              <span class="skill-pill">Scikit-Learn</span>
+              <span class="skill-pill">NumPy & Pandas</span>
+              <span class="skill-pill">OpenCV</span>
+              <span class="skill-pill">Neural Net Design</span>
+              <span class="skill-pill">CUDA Basics</span>
+            </div>
+          </div>
+
+          <!-- LLMs & GenAI -->
+          <div class="skill-category">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              </div>
+              <h3 class="skill-cat-title">LLMs, Generative AI & RAG</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-pill">Transformers</span>
+              <span class="skill-pill">Hugging Face</span>
+              <span class="skill-pill">LangChain</span>
+              <span class="skill-pill">LlamaIndex</span>
+              <span class="skill-pill">CrewAI</span>
+              <span class="skill-pill">Neo4j Graph DB</span>
+              <span class="skill-pill">ChromaDB Vector DB</span>
+              <span class="skill-pill">PEFT / LoRA</span>
+            </div>
+          </div>
+
+          <!-- Software & Backend -->
+          <div class="skill-category">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </div>
+              <h3 class="skill-cat-title">Languages & Backend Systems</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">C / C++</span>
+              <span class="skill-pill">FastAPI</span>
+              <span class="skill-pill">RESTful APIs</span>
+              <span class="skill-pill">SQL & Relational DBs</span>
+              <span class="skill-pill">JavaScript (ES6+)</span>
+              <span class="skill-pill">Data Structures & Algo</span>
+            </div>
+          </div>
+
+          <!-- Infrastructure & MLOps -->
+          <div class="skill-category">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+              </div>
+              <h3 class="skill-cat-title">MLOps, DevOps & Tooling</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-pill">Docker</span>
+              <span class="skill-pill">Git & GitHub</span>
+              <span class="skill-pill">Linux & Bash</span>
+              <span class="skill-pill">ONNX Runtime</span>
+              <span class="skill-pill">vLLM & Ollama</span>
+              <span class="skill-pill">CI/CD Pipelines</span>
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- FEATURED PROJECTS -->
+    <!-- FEATURED PROJECTS SECTION -->
     <section id="projects">
       <div class="container">
-        <p class="section-label">03</p>
-        <h2 class="section-title">featured projects<span>( )</span></h2>
-        
-        <div class="projects-list">
+        <div class="section-header">
+          <p class="section-label">03. Portfolio</p>
+          <h2 class="section-title">Featured Engineering Projects</h2>
+        </div>
+
+        <div class="projects-grid">
           <!-- Project 1 -->
           <div class="project-card">
             <div class="project-header">
               <h3 class="project-title">Agentic Graph RAG Orchestrator</h3>
-              <span class="project-meta">Production AI Pipelines</span>
+              <span class="project-role">Multi-Agent Semantic Pipeline</span>
             </div>
-            
-            <div class="project-grid-inner">
-              <div class="project-desc-block">
-                <div>
-                  <h4 class="project-section-subtitle">Problem</h4>
-                  <p class="project-text">Standard Vector Search RAG systems fail on complex, multi-hop queries that require connecting disparate context segments across multi-document repositories without relational graph structures.</p>
-                </div>
-                <div>
-                  <h4 class="project-section-subtitle">Solution</h4>
-                  <p class="project-text">Constructed an agentic pipeline mapping document segments to Neo4j graph nodes and calculating cosine vector similarities. Implemented router agents in LangChain to decompose user intent, traverse cypher queries, and synthesize validated context.</p>
-                </div>
-                
-                <div class="project-metrics">
-                  <div class="project-metric-item">
-                    <span class="project-metric-val">-35%</span>
-                    <span class="project-metric-lbl">Context Latency</span>
-                  </div>
-                  <div class="project-metric-item">
-                    <span class="project-metric-val">+42%</span>
-                    <span class="project-metric-lbl">Multi-Hop Accuracy</span>
-                  </div>
-                </div>
 
-                <div class="project-links">
-                  <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="project-btn">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    Source Repository
-                  </a>
-                </div>
-              </div>
+            <p class="project-desc">
+              An enterprise-oriented Retrieval-Augmented Generation system designed to eliminate context loss on multi-hop queries. Combines document knowledge mapping in Neo4j with vector similarity searching in ChromaDB. Router agents dynamically plan execution routes and synthesize answers.
+            </p>
 
-              <!-- Architecture block -->
-              <div>
-                <h4 class="project-section-subtitle">Dataflow Architecture</h4>
-                <div class="project-arch">
-[Query] ---> [Router Agent] ---> [Query Planner]
-                                      |
-                                      v
- [Output] <--- [Synthesizer] <--- [Neo4j Graph]
-                                      ^
-                                      |
-                              [ChromaDB Vector]
-                </div>
+            <div class="project-highlights">
+              <div class="highlight-item">
+                <span class="highlight-title">Technical Problem</span>
+                <p class="highlight-desc">Vector searches fail on complex relational questions requiring connections across disjoint documents.</p>
               </div>
+              <div class="highlight-item">
+                <span class="highlight-title">Engineered Solution</span>
+                <p class="highlight-desc">Implemented LangChain router agents with Cypher traversals in Neo4j, yielding a 35% latency drop and 42% higher multi-hop accuracy.</p>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">LangChain</span>
+                <span class="project-tag">Neo4j</span>
+                <span class="project-tag">ChromaDB</span>
+                <span class="project-tag">FastAPI</span>
+              </div>
+              <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                View Repository
+              </a>
             </div>
           </div>
 
@@ -1660,55 +980,36 @@
           <div class="project-card">
             <div class="project-header">
               <h3 class="project-title">Edge-Quantized Object Detector</h3>
-              <span class="project-meta">Computer Vision / Systems</span>
+              <span class="project-role">Edge Vision / Low-Latency Systems</span>
             </div>
-            
-            <div class="project-grid-inner">
-              <div class="project-desc-block">
-                <div>
-                  <h4 class="project-section-subtitle">Problem</h4>
-                  <p class="project-text">Deploying float32 computer vision models on low-power edge nodes creates extreme CPU bottlenecks, thermal throttling, and unusable frame dropping.</p>
-                </div>
-                <div>
-                  <h4 class="project-section-subtitle">Solution</h4>
-                  <p class="project-text">Quantized custom YOLOv8 model layers to INT8 precision using ONNX Runtime optimizations. Programmed a multi-threaded frame capture and inference loop in C++ with OpenCV to enable real-time local decoding.</p>
-                </div>
-                
-                <div class="project-metrics">
-                  <div class="project-metric-item">
-                    <span class="project-metric-val">24 FPS</span>
-                    <span class="project-metric-lbl">Edge Inference</span>
-                  </div>
-                  <div class="project-metric-item">
-                    <span class="project-metric-val">-68%</span>
-                    <span class="project-metric-lbl">Latency Drop</span>
-                  </div>
-                </div>
 
-                <div class="project-links">
-                  <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="project-btn">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    Source Repository
-                  </a>
-                </div>
-              </div>
+            <p class="project-desc">
+              A high-efficiency real-time object detection engine configured for resource-constrained hardware. Custom YOLOv8 network layers quantized to INT8 precision and executed via multi-threaded C++ OpenCV loops and ONNX Runtime optimizations.
+            </p>
 
-              <!-- Architecture block -->
-              <div>
-                <h4 class="project-section-subtitle">Inference Pipeline</h4>
-                <div class="project-arch">
-[Cam Feed] ---> [OpenCV Frame Decoder]
-                       |
-                       v
-            [CUDA Preprocessor (x,y)]
-                       |
-                       v
-         [ONNX Runtime INT8 Inference]
-                       |
-                       v
-[Display] <--- [JSON Result Coordinates]
-                </div>
+            <div class="project-highlights">
+              <div class="highlight-item">
+                <span class="highlight-title">Technical Problem</span>
+                <p class="highlight-desc">Float32 model weights cause extreme CPU thermal throttling and frame drops on low-power edge nodes.</p>
               </div>
+              <div class="highlight-item">
+                <span class="highlight-title">Engineered Solution</span>
+                <p class="highlight-desc">Quantized weights to INT8 and wrote CUDA pre-processing in C++, achieving a steady 24 FPS edge inference rate.</p>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="project-tag">C++</span>
+                <span class="project-tag">CUDA</span>
+                <span class="project-tag">ONNX Runtime</span>
+                <span class="project-tag">YOLOv8</span>
+                <span class="project-tag">OpenCV</span>
+              </div>
+              <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                View Repository
+              </a>
             </div>
           </div>
 
@@ -1716,215 +1017,64 @@
           <div class="project-card">
             <div class="project-header">
               <h3 class="project-title">finance-manager</h3>
-              <span class="project-meta">CLI / Systems Utilities</span>
+              <span class="project-role">CLI Systems / Cryptographic Security</span>
             </div>
-            
-            <div class="project-grid-inner">
-              <div class="project-desc-block">
-                <div>
-                  <h4 class="project-section-subtitle">Problem</h4>
-                  <p class="project-text">Commercial ledger tools store personal transaction logs on remote cloud infrastructure, introducing security risks and unnecessary API downtime vulnerabilities.</p>
-                </div>
-                <div>
-                  <h4 class="project-section-subtitle">Solution</h4>
-                  <p class="project-text">Engineered a zero-dependency CLI financial tracker in Python. Implemented custom local hashing and cryptographic verification to secure records strictly on the user's workstation.</p>
-                </div>
-                
-                <div class="project-metrics">
-                  <div class="project-metric-item">
-                    <span class="project-metric-val">0</span>
-                    <span class="project-metric-lbl">Dependencies</span>
-                  </div>
-                  <div class="project-metric-item">
-                    <span class="project-metric-val">100%</span>
-                    <span class="project-metric-lbl">Local Privacy</span>
-                  </div>
-                </div>
 
-                <div class="project-links">
-                  <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="project-btn">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    Source Repository
-                  </a>
-                </div>
+            <p class="project-desc">
+              A zero-dependency local command-line financial ledger engineered in Python. Ensures 100% offline data integrity and user privacy using custom cryptographic hashing and sanitized JSON flat-file storage.
+            </p>
+
+            <div class="project-highlights">
+              <div class="highlight-item">
+                <span class="highlight-title">Technical Problem</span>
+                <p class="highlight-desc">Cloud-based trackers introduce privacy leaks, remote dependencies, and telemetry overhead.</p>
               </div>
-
-              <!-- Architecture block -->
-              <div>
-                <h4 class="project-section-subtitle">Local Data Flow</h4>
-                <div class="project-arch">
-[CLI Inputs] ---> [Parser Module]
-                       |
-                       v
-         [Cryptographic Security Layer]
-                       |
-                       v
-          [Local JSON Flat Data Store]
-                       |
-                       v
-[Terminal Output] <--- [Format Formatter]
-                </div>
+              <div class="highlight-item">
+                <span class="highlight-title">Engineered Solution</span>
+                <p class="highlight-desc">Built a zero-dependency CLI tracking utility with custom validation and cryptographic hashing mechanisms.</p>
               </div>
             </div>
-          </div>
-        </div>
-        
-      </div>
-    </section>
 
-    <!-- RECENT EXPERIMENTS -->
-    <section id="experiments">
-      <div class="container">
-        <p class="section-label">04</p>
-        <h2 class="section-title">micro experiments<span>( )</span></h2>
-        <div class="experiments-grid">
-          <!-- Exp 1 -->
-          <div class="exp-card">
-            <div class="exp-date">MAY 2026</div>
-            <h3 class="exp-title">Custom BPE Tokenizer</h3>
-            <p class="exp-desc">Implemented a Byte-Pair Encoding (BPE) tokenizer from scratch in Python to explore vocabulary merges and compression ratios.</p>
-            <div class="exp-tags">
-              <span class="exp-tag">NLP</span>
-              <span class="exp-tag">Tokenization</span>
-            </div>
-          </div>
-          <!-- Exp 2 -->
-          <div class="exp-card">
-            <div class="exp-date">APRIL 2026</div>
-            <h3 class="exp-title">GGUF Quantization Benchmarks</h3>
-            <p class="exp-desc">Benchmarked Llama-3 models quantized to Q4_K_M and Q8_0 weights, evaluating token latency vs. memory bandwidth on consumer hardware.</p>
-            <div class="exp-tags">
-              <span class="exp-tag">Inference</span>
-              <span class="exp-tag">Quantization</span>
-            </div>
-          </div>
-          <!-- Exp 3 -->
-          <div class="exp-card">
-            <div class="exp-date">MARCH 2026</div>
-            <h3 class="exp-title">NumPy Neural Net from Scratch</h3>
-            <p class="exp-desc">Wrote a multi-layer perceptron strictly in NumPy, implementing forward/backward matrix multiplications and loss calculation manually.</p>
-            <div class="exp-tags">
-              <span class="exp-tag">ML Foundations</span>
-              <span class="exp-tag">Linear Algebra</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- METRICS & GITHUB STATS -->
-    <section id="stats">
-      <div class="container">
-        <p class="section-label">05</p>
-        <h2 class="section-title">ai metrics & activity<span>( )</span></h2>
-        
-        <div class="stats-grid">
-          <!-- AI Metrics -->
-          <div class="stats-left">
-            <div class="stat-box">
-              <span class="stat-val">3</span>
-              <span class="stat-lbl">Models Deployed</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-val">240+</span>
-              <span class="stat-lbl">Inference Hours</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-val">15+</span>
-              <span class="stat-lbl">Papers Analyzed</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-val">420+</span>
-              <span class="stat-lbl">GitHub Commits</span>
-            </div>
-          </div>
-
-          <!-- Heatmap grid -->
-          <div class="stats-right">
-            <div class="stats-header-inner">
-              <span class="stats-title-inner">COMMIT FREQUENCY HEATMAP</span>
-              <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" style="font-size: 11px; color: var(--text-muted); text-decoration: underline;">Sujitkarad on GitHub</a>
-            </div>
-            <div class="heatmap-scroll">
-              <div class="heatmap-grid" id="heatmap-grid-elem"></div>
-            </div>
-            <div style="display: flex; gap: 15px; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); justify-content: flex-end; align-items: center;">
-              <span>Less</span>
-              <div style="display: flex; gap: 2px;">
-                <div class="heatmap-cell"></div>
-                <div class="heatmap-cell heatmap-level-1"></div>
-                <div class="heatmap-cell heatmap-level-2"></div>
-                <div class="heatmap-cell heatmap-level-3"></div>
-                <div class="heatmap-cell heatmap-level-4"></div>
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Cryptography</span>
+                <span class="project-tag">CLI</span>
+                <span class="project-tag">Data Security</span>
               </div>
-              <span>More</span>
+              <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                View Repository
+              </a>
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- TECHNICAL ROADMAP -->
-    <section id="roadmap">
+    <!-- EDUCATION & EXPERIENCE SECTION -->
+    <section id="education">
       <div class="container">
-        <p class="section-label">06</p>
-        <h2 class="section-title">learning roadmap<span>( )</span></h2>
-        
-        <div class="roadmap-timeline">
-          <!-- Node 1 -->
-          <div class="roadmap-node active">
-            <div class="roadmap-dot-center"></div>
-            <div class="roadmap-content-wrap">
-              <h3>Agent Automation Frameworks</h3>
-              <p>Designing dynamic multi-agent architectures using CrewAI and LangGraph to choreograph autonomous task loops and self-correcting execution pipelines.</p>
-            </div>
-            <div class="roadmap-meta-wrap">Q2 - 2026</div>
-          </div>
-          <!-- Node 2 -->
-          <div class="roadmap-node">
-            <div class="roadmap-dot-center"></div>
-            <div class="roadmap-content-wrap">
-              <h3>CUDA Foundations & Custom GPU Kernels</h3>
-              <p>Advancing into low-level acceleration. Writing parallel vector operations and matrix multiplications directly in CUDA C/C++.</p>
-            </div>
-            <div class="roadmap-meta-wrap">Q3 - 2026</div>
-          </div>
-          <!-- Node 3 -->
-          <div class="roadmap-node">
-            <div class="roadmap-dot-center"></div>
-            <div class="roadmap-content-wrap">
-              <h3>Triton Kernels & Distributed Training</h3>
-              <p>Mastering OpenAI's Triton language for fast GPU programming in Python, and configuring distributed training pipelines with DeepSpeed.</p>
-            </div>
-            <div class="roadmap-meta-wrap">Q4 - 2026</div>
-          </div>
+        <div class="section-header">
+          <p class="section-label">04. Background</p>
+          <h2 class="section-title">Education & Milestones</h2>
         </div>
 
-      </div>
-    </section>
-
-    <!-- CAREER MILESTONES -->
-    <section id="career">
-      <div class="container">
-        <p class="section-label">07</p>
-        <h2 class="section-title">milestones<span>( )</span></h2>
-        <div class="experience-timeline">
-          <!-- Card 1 -->
-          <div class="timeline-card">
+        <div class="timeline">
+          <div class="timeline-item">
             <div class="timeline-left">
-              <span class="timeline-role">Computer Engineering B.E. Student</span>
-              <span class="timeline-org">Sanjivani College of Engineering, Savitribai Phule Pune University</span>
+              <h3>Bachelor of Engineering in Computer Engineering</h3>
+              <p>Sanjivani College of Engineering, Savitribai Phule Pune University (SPPU)</p>
             </div>
-            <span class="timeline-right">2023 - PRESENT</span>
+            <span class="timeline-period">2023 — Present</span>
           </div>
-          <!-- Card 2 -->
-          <div class="timeline-card">
+
+          <div class="timeline-item">
             <div class="timeline-left">
-              <span class="timeline-role">Self-Directed Systems & AI Researcher</span>
-              <span class="timeline-org">Deep Learning, Agentic Architectures & MLOps Pipelines</span>
+              <h3>Self-Directed AI & Systems Research</h3>
+              <p>Building open-source machine learning pipelines, agent frameworks, and quantized inference loops</p>
             </div>
-            <span class="timeline-right">2024 - PRESENT</span>
+            <span class="timeline-period">2024 — Present</span>
           </div>
         </div>
       </div>
@@ -1933,36 +1083,41 @@
     <!-- CONTACT SECTION -->
     <section id="contact">
       <div class="container">
-        <p class="section-label">08</p>
-        <h2 class="section-title">contact<span>( )</span></h2>
-        
-        <div class="contact-container">
-          <div class="contact-left">
-            <h3>Let's collaborate.</h3>
-            <p>I am open to AI Engineering roles, research collaborations, internships, and technical discussions. Connect with me directly below!</p>
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <p class="section-label">05. Connect</p>
+            <h3>Let's Collaborate</h3>
+            <p>
+              I am open to discuss AI Engineering roles, research internships, open-source projects, or engineering collaborations. Feel free to connect directly through any channel below.
+            </p>
           </div>
-          
+
           <div class="contact-grid">
-            <!-- LinkedIn -->
             <a href="https://www.linkedin.com/in/sujit-karad-692b06370" target="_blank" rel="noopener noreferrer" class="contact-card">
-              <div class="contact-icon">in</div>
-              <div class="contact-info">
+              <div class="contact-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </div>
+              <div class="contact-card-text">
                 <h4>LinkedIn</h4>
                 <p>linkedin.com/in/sujit-karad-692b06370</p>
               </div>
             </a>
-            <!-- GitHub -->
+
             <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="contact-card">
-              <div class="contact-icon">git</div>
-              <div class="contact-info">
+              <div class="contact-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </div>
+              <div class="contact-card-text">
                 <h4>GitHub</h4>
                 <p>github.com/Sujitkarad</p>
               </div>
             </a>
-            <!-- Live Portfolio -->
+
             <a href="https://sujitkarad0.netlify.app/" target="_blank" rel="noopener noreferrer" class="contact-card">
-              <div class="contact-icon">web</div>
-              <div class="contact-info">
+              <div class="contact-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              </div>
+              <div class="contact-card-text">
                 <h4>Live Deployment</h4>
                 <p>sujitkarad0.netlify.app</p>
               </div>
@@ -1971,655 +1126,22 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- FOOTER -->
   <footer>
-    <div class="container">
+    <div class="container footer-wrapper">
+      <div>&copy; <span id="year">2026</span> Sujit Karad. All rights reserved.</div>
       <div class="footer-links">
-        <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer">github</a>
-        <a href="https://www.linkedin.com/in/sujit-karad-692b06370" target="_blank" rel="noopener noreferrer">linkedin</a>
-        <a href="https://sujitkarad0.netlify.app/" target="_blank" rel="noopener noreferrer">portfolio</a>
+        <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/sujit-karad-692b06370" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://sujitkarad0.netlify.app/" target="_blank" rel="noopener noreferrer">Live Site</a>
       </div>
-      <div>Designed & Engineered by Sujit Karad &copy; <span id="current-year">2026</span></div>
     </div>
   </footer>
 
-  <!-- ---------- JAVASCRIPT ENGINE ---------- -->
   <script>
-    // Current Year
-    document.getElementById('current-year').textContent = new Date().getFullYear();
-
-    // Escape helper
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    // Sujit Configuration
-    const CONFIG = {
-      name: "Sujit",
-      fullName: "Sujit Karad",
-      role: "AI Engineer — specializing in machine learning, deep learning, local LLM serving, and agent pipelines.",
-      about: [
-        "Computer Engineering student at Sanjivani College of Engineering, specializing in neural network systems.",
-        "Deeply interested in agentic orchestration, memory-efficient RAG systems, and Edge AI local inference.",
-        "Practicing low-level logic writing, dataset pre-processing, and systems optimization."
-      ],
-      skills: {
-        "ML & Deep Learning": ["PyTorch", "NumPy", "Scikit-Learn", "Backprop Math", "CUDA Basics"],
-        "NLP & LLMs": ["Transformers", "Prompt Engineering", "Fine-Tuning", "Vector DBs", "Tokenization"],
-        "Agentic & RAG": ["LangChain", "LlamaIndex", "CrewAI", "Neo4j Graph DBs", "Semantic Search"],
-        "MLOps & Serving": ["Docker", "FastAPI", "ONNX Runtime", "vLLM", "Ollama", "Git & CLI"]
-      },
-      projects: [
-        {
-          name: "Agentic RAG Orchestrator",
-          desc: "A multi-agent semantic search pipeline linking LangChain, Neo4j, and ChromaDB vector indexing.",
-          tags: ["Python", "Neo4j", "ChromaDB", "LangChain"]
-        },
-        {
-          name: "Edge-Quantized Object Detector",
-          desc: "Quantized custom YOLOv8 model deployed to INT8 on local threads using ONNX Runtime and C++ OpenCV.",
-          tags: ["C++", "CUDA", "ONNX Runtime", "YOLOv8"]
-        },
-        {
-          name: "finance-manager",
-          desc: "Local-first zero-dependency CLI ledger written in Python, featuring custom local encryption.",
-          tags: ["Python", "Cryptography", "CLI", "JSON"]
-        }
-      ]
-    };
-
-    // ---------- BACKGROUND FLOATING PARTICLES ----------
-    const bgCanvas = document.getElementById('bg-canvas');
-    const bgCtx = bgCanvas.getContext('2d');
-    let bgParticles = [];
-    let bgWidth, bgHeight;
-
-    function resizeBg() {
-      bgWidth = bgCanvas.width = window.innerWidth;
-      bgHeight = bgCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeBg);
-    resizeBg();
-
-    class BgParticle {
-      constructor() {
-        this.x = Math.random() * bgWidth;
-        this.y = Math.random() * bgHeight;
-        this.vx = (Math.random() - 0.5) * 0.35;
-        this.vy = (Math.random() - 0.5) * 0.35;
-        this.radius = Math.random() * 1.5 + 0.5;
-      }
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        if (this.x < 0 || this.x > bgWidth) this.vx *= -1;
-        if (this.y < 0 || this.y > bgHeight) this.vy *= -1;
-      }
-      draw() {
-        bgCtx.beginPath();
-        bgCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        bgCtx.fillStyle = 'rgba(194, 164, 255, 0.2)';
-        bgCtx.fill();
-      }
-    }
-
-    const maxBgCount = Math.min(window.innerWidth <= 768 ? 20 : 45, 45);
-    for(let i=0; i<maxBgCount; i++) bgParticles.push(new BgParticle());
-
-    let mouseCoords = { x: null, y: null };
-    window.addEventListener('mousemove', (e) => {
-      mouseCoords.x = e.clientX;
-      mouseCoords.y = e.clientY;
-    });
-    window.addEventListener('mouseleave', () => {
-      mouseCoords.x = null;
-      mouseCoords.y = null;
-    });
-
-    function drawBgConstellation() {
-      bgCtx.clearRect(0, 0, bgWidth, bgHeight);
-      bgParticles.forEach(p => {
-        p.update();
-        p.draw();
-      });
-      for(let i=0; i<bgParticles.length; i++) {
-        for(let j=i+1; j<bgParticles.length; j++) {
-          let dx = bgParticles[i].x - bgParticles[j].x;
-          let dy = bgParticles[i].y - bgParticles[j].y;
-          let d = Math.sqrt(dx*dx + dy*dy);
-          if (d < 110) {
-            bgCtx.beginPath();
-            bgCtx.moveTo(bgParticles[i].x, bgParticles[i].y);
-            bgCtx.lineTo(bgParticles[j].x, bgParticles[j].y);
-            bgCtx.strokeStyle = `rgba(194, 164, 255, ${0.1 * (1 - d/110)})`;
-            bgCtx.lineWidth = 0.8;
-            bgCtx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(drawBgConstellation);
-    }
-    drawBgConstellation();
-
-    // ---------- MAGNETIC PORTAL BUTTON ----------
-    const buttonWrap = document.getElementById('loader-button-wrap');
-    buttonWrap.addEventListener('mousemove', (e) => {
-      const rect = buttonWrap.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      buttonWrap.style.setProperty('--mouse-x', `${x}px`);
-      buttonWrap.style.setProperty('--mouse-y', `${y}px`);
-    });
-
-    // LOADING TICKER
-    const loadPctText = document.getElementById('load-pct');
-    let pct = 0;
-    const tickerInt = setInterval(() => {
-      if (pct < 100) {
-        pct += Math.floor(Math.random() * 15) + 5;
-        if (pct > 100) pct = 100;
-        loadPctText.textContent = pct;
-      } else {
-        clearInterval(tickerInt);
-        setTimeout(() => {
-          buttonWrap.classList.add('ready');
-        }, 200);
-      }
-    }, 90);
-
-    // PORTAL CLICK EXPANSION
-    buttonWrap.addEventListener('click', () => {
-      if(!buttonWrap.classList.contains('ready')) return;
-      document.getElementById('loader-game').style.opacity = '0';
-      buttonWrap.classList.add('loading-clicked');
-
-      setTimeout(() => {
-        const loader = document.getElementById('loader');
-        loader.style.opacity = '0';
-        document.getElementById('nav-bar').classList.add('show');
-        document.getElementById('main-content').classList.add('show');
-        
-        setTimeout(() => {
-          loader.style.display = 'none';
-          bootTerminal();
-          init3DNeuralNet();
-        }, 800);
-      }, 700);
-    });
-
-    // ---------- MAGNETIC CURSOR ----------
-    const mainCursor = document.querySelector('.cursor-main');
-    const dotCursor = document.querySelector('.cursor-dot');
-    let targetX = 0, targetY = 0;
-    let currentX = 0, currentY = 0;
-
-    window.addEventListener('mousemove', (e) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
-      dotCursor.style.left = targetX + 'px';
-      dotCursor.style.top = targetY + 'px';
-    });
-
-    function animateCursor() {
-      currentX += (targetX - currentX) * 0.15;
-      currentY += (targetY - currentY) * 0.15;
-      mainCursor.style.left = currentX + 'px';
-      mainCursor.style.top = currentY + 'px';
-      requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-
-    document.querySelectorAll('a, button, input, .kg-visual-node, .radar-dot, kbd').forEach(el => {
-      el.addEventListener('mouseenter', () => mainCursor.classList.add('cursor-hover'));
-      el.addEventListener('mouseleave', () => mainCursor.classList.remove('cursor-hover'));
-    });
-
-    // ---------- KNOWLEDGE BASE DETAILS ----------
-    const kgDetails = document.getElementById('kg-details');
-    document.querySelectorAll('.kg-visual-node').forEach(node => {
-      node.addEventListener('mouseover', () => {
-        kgDetails.textContent = node.getAttribute('data-desc');
-        kgDetails.style.color = '#fff';
-      });
-      node.addEventListener('mouseout', () => {
-        kgDetails.textContent = 'Hover over nodes to explore connection details.';
-        kgDetails.style.color = 'var(--accent-color)';
-      });
-    });
-
-    function drawKnowledgeGraphLines() {
-      const container = document.getElementById('kg-container');
-      const svg = document.getElementById('kg-svg');
-      if (!container || !svg) return;
-      svg.innerHTML = '';
-      
-      const nodes = container.querySelectorAll('.kg-visual-node');
-      const positions = [];
-      
-      nodes.forEach(n => {
-        const rect = n.getBoundingClientRect();
-        const parentRect = container.getBoundingClientRect();
-        positions.push({
-          x: rect.left - parentRect.left + rect.width / 2,
-          y: rect.top - parentRect.top + rect.height / 2
-        });
-      });
-
-      const connections = [
-        [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [0, 4], [1, 5], [2, 4], [0, 3]
-      ];
-      
-      connections.forEach(([i, j]) => {
-        if(positions[i] && positions[j]) {
-          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-          line.setAttribute('x1', positions[i].x);
-          line.setAttribute('y1', positions[i].y);
-          line.setAttribute('x2', positions[j].x);
-          line.setAttribute('y2', positions[j].y);
-          line.setAttribute('stroke', 'rgba(194, 164, 255, 0.1)');
-          line.setAttribute('stroke-width', '1.5');
-          svg.appendChild(line);
-        }
-      });
-    }
-    window.addEventListener('load', () => setTimeout(drawKnowledgeGraphLines, 400));
-    window.addEventListener('resize', drawKnowledgeGraphLines);
-
-    // ---------- CAPABILITY RADAR ----------
-    const RADAR_DATA = [
-      { name: "PyTorch", x: 260, y: 150, q: 1, category: "Core Neural Framework", desc: "Core tool for model development, custom layer configurations, backpropagation mapping, and pipeline optimization.", tags: ["Models", "Training"] },
-      { name: "NumPy & Pandas", x: 310, y: 120, q: 1, category: "Data Structuring", desc: "Foundational libraries for algebraic tensor manipulation, linear math vectors, and massive tabular pre-processing pipelines.", tags: ["Data Science", "Math"] },
-      { name: "Scikit-Learn", x: 230, y: 170, q: 1, category: "Classical ML Framework", desc: "Used for implementing regressors, decision forest estimators, dimension scalers, and clustering models.", tags: ["Classification", "Math"] },
-      { name: "CUDA & ONNX", x: 340, y: 60, q: 1, category: "Hardware Accelerations", desc: "Studying INT8 quantization models on direct CUDA threads to optimize latency loads on localized micro GPU nodes.", tags: ["Inference", "Quantization"] },
-
-      { name: "Transformers", x: 270, y: 250, q: 2, category: "NLP Architectures", desc: "Working with HuggingFace pipelines, custom attention maps, sequence generation loaders, and local model weights.", tags: ["Transformers", "Tokenizer"] },
-      { name: "Fine-Tuning (PEFT/LoRA)", x: 320, y: 280, q: 2, category: "Model Alignments", desc: "Configuring LoRA adapters to adapt pre-trained LLMs to domain datasets while minimizing parameter memory.", tags: ["LoRA", "PEFT"] },
-      { name: "Vector Indexing (ChromaDB)", x: 240, y: 230, q: 2, category: "Embedding Stores", desc: "Indexing document chunks into specialized vector representations. Managing cosine matching and indexing retrieval routes.", tags: ["RAG", "Embeddings"] },
-      { name: "Prompt Optimization", x: 350, y: 340, q: 2, category: "Context Engineering", desc: "Designing structured instructions, few-shot layouts, and system alignments to guarantee structural output compliance.", tags: ["Prompting", "JSON Schemas"] },
-
-      { name: "LangChain", x: 140, y: 240, q: 3, category: "Agent Core Orchestrator", desc: "Structuring cognitive agent routing graphs, tools integration, conversation buffers, and recursive execution paths.", tags: ["Agents", "Chains"] },
-      { name: "LlamaIndex", x: 90, y: 270, q: 3, category: "Advanced Context Ingestion", desc: "Building ingestion graphs, hybrid retrieval paths, document tree parsers, and node-level ingestion pipelines.", tags: ["Data Pipelines", "RAG"] },
-      { name: "CrewAI & AutoGen", x: 60, y: 330, q: 3, category: "Multi-Agent Orchestrators", desc: "Testing autonomous agent groups delegation structures, task loop routing, and self-fixing execution pathways.", tags: ["Multi-Agent", "Loops"] },
-      { name: "Graph DBs (Neo4j)", x: 170, y: 220, q: 3, category: "Relational Context Indexes", desc: "Mapping files to knowledge nodes and traversing structural graph nodes to resolve multi-hop QA requests.", tags: ["Knowledge Graph", "RAG"] },
-
-      { name: "Docker Containerization", x: 150, y: 150, q: 4, category: "Deploy Infrastructure", desc: "Packaging systems and databases into sandbox containers to assure repeatable, node-consistent deploys.", tags: ["Docker", "MLOps"] },
-      { name: "FastAPI Serving", x: 110, y: 120, q: 4, category: "API Gateways", desc: "Constructing high-throughput model serving REST endpoints, using validation schemas and parallel query workers.", tags: ["API", "Backend"] },
-      { name: "vLLM / Ollama", x: 80, y: 70, q: 4, category: "Local Inference Servers", desc: "Configuring memory-efficient local servers with PagedAttention and weight quantization logs.", tags: ["Model Serving", "Local AI"] },
-      { name: "Git Actions MLOps", x: 50, y: 50, q: 4, category: "CI/CD & Shell Automation", desc: "Structuring action script routines, automating tests, lint checking code repos, and managing CLI commands.", tags: ["Actions", "Linux"] }
-    ];
-
-    const radarSvg = document.getElementById('radar-svg-elem');
-    const radarEmptyMsg = document.getElementById('radar-empty-message');
-    const radarInfoContent = document.getElementById('radar-info-content');
-    const radTitle = document.getElementById('rad-title');
-    const radCat = document.getElementById('rad-cat');
-    const radDesc = document.getElementById('rad-desc');
-    const radTags = document.getElementById('rad-tags');
-
-    RADAR_DATA.forEach(data => {
-      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      dot.setAttribute('cx', data.x);
-      dot.setAttribute('cy', data.y);
-      dot.setAttribute('r', '5');
-      dot.setAttribute('class', 'radar-dot');
-      
-      const show = () => {
-        radarEmptyMsg.style.display = 'none';
-        radarInfoContent.style.display = 'block';
-        radTitle.textContent = data.name;
-        radCat.textContent = data.category;
-        radDesc.textContent = data.desc;
-        radTags.innerHTML = '';
-        data.tags.forEach(t => {
-          const span = document.createElement('span');
-          span.className = 'exp-tag';
-          span.textContent = t;
-          radTags.appendChild(span);
-        });
-      };
-
-      dot.addEventListener('mouseover', show);
-      dot.addEventListener('click', show);
-      radarSvg.appendChild(dot);
-    });
-
-    // ---------- COMMIT HEATMAP ----------
-    const heatmapGrid = document.getElementById('heatmap-grid-elem');
-    if (heatmapGrid) {
-      for(let i=0; i<371; i++) {
-        const cell = document.createElement('div');
-        cell.className = 'heatmap-cell';
-        const rand = Math.random();
-        if (rand > 0.85) cell.classList.add('heatmap-level-4');
-        else if (rand > 0.7) cell.classList.add('heatmap-level-3');
-        else if (rand > 0.5) cell.classList.add('heatmap-level-2');
-        else if (rand > 0.25) cell.classList.add('heatmap-level-1');
-        
-        const commits = Math.floor(rand * 15);
-        const tooltip = document.createElement('div');
-        tooltip.className = 'heatmap-tooltip';
-        tooltip.textContent = commits > 0 ? `${commits} commits` : 'no commits';
-        cell.appendChild(tooltip);
-        heatmapGrid.appendChild(cell);
-      }
-    }
-
-    // ---------- TERMINAL ENGINE ----------
-    const termBody = document.getElementById('term-body');
-    const termInput = document.getElementById('term-input');
-
-    function printLine(html, isErr = false, isSucc = false) {
-      const p = document.createElement('p');
-      p.className = 'term-line';
-      let classes = 'out';
-      if (isErr) classes += ' err';
-      if (isSucc) classes += ' success';
-      p.innerHTML = html;
-      termBody.appendChild(p);
-      termBody.scrollTop = termBody.scrollHeight;
-    }
-
-    function promptLine(cmd) {
-      printLine(`<span class="prompt">sujit@inference-core</span><span class="path">:~$</span> ${escapeHtml(cmd)}`);
-    }
-
-    const COMMANDS = {
-      help() {
-        printLine(`<span class="out">Available operations: <kbd>help</kbd> | <kbd>about</kbd> | <kbd>skills</kbd> | <kbd>projects</kbd> | <kbd>clear</kbd></span>`);
-      },
-      about() {
-        printLine(`<span class="out">${CONFIG.about.join(' ')}</span>`, false, true);
-        scrollToSection('about');
-      },
-      skills() {
-        const flat = Object.entries(CONFIG.skills).map(([grp, items]) => `<strong>${grp}</strong>: ${items.join(', ')}`).join('<br>');
-        printLine(`<span class="out">${flat}</span>`, false, true);
-        scrollToSection('radar');
-      },
-      projects() {
-        CONFIG.projects.forEach(p => {
-          printLine(`<span class="out">• <strong>${escapeHtml(p.name)}</strong>: ${escapeHtml(p.desc)} [${escapeHtml(p.tags.join(', '))}]</span>`);
-        });
-        scrollToSection('projects');
-      },
-      clear() {
-        termBody.innerHTML = '';
-      }
-    };
-
-    function scrollToSection(id) {
-      const target = document.getElementById(id);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    termInput.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter') return;
-      const raw = termInput.value.trim();
-      if (!raw) return;
-      
-      promptLine(raw);
-      const cmd = raw.toLowerCase();
-      if (COMMANDS[cmd]) {
-        COMMANDS[cmd]();
-      } else {
-        printLine(`<span class="out err">Command not found: '${escapeHtml(cmd)}' — try 'help'</span>`, true);
-      }
-      termInput.value = '';
-    });
-
-    async function typeText(element, text, speed = 18) {
-      for (let i = 0; i < text.length; i++) {
-        element.textContent += text[i];
-        await new Promise(r => setTimeout(r, speed));
-      }
-    }
-
-    async function bootTerminal() {
-      termInput.disabled = true;
-      const bootLines = [
-        { cmd: "initialize_model.sh", out: "Loading Llama-3-Sujit-Core weights... Done." },
-        { cmd: "system_status --query", out: "Inference core active. Quantization level: float16. MLOps nodes connected." }
-      ];
-      for (const line of bootLines) {
-        const p = document.createElement('p');
-        p.className = 'term-line';
-        p.innerHTML = `<span class="prompt">sujit@inference-core</span><span class="path">:~$</span> `;
-        termBody.appendChild(p);
-        
-        const cmdSpan = document.createElement('span');
-        p.appendChild(cmdSpan);
-        
-        await typeText(cmdSpan, line.cmd);
-        await new Promise(r => setTimeout(r, 180));
-        
-        printLine(`<span class="out">${escapeHtml(line.out)}</span>`);
-        await new Promise(r => setTimeout(r, 120));
-      }
-      printLine(`<span class="out success">System fully calibrated. Type 'help' to navigate.</span>`);
-      termInput.disabled = false;
-      termInput.focus();
-    }
-
-    // ---------- THREE.JS 3D NEURAL NETWORK ----------
-    function init3DNeuralNet() {
-      const container3D = document.getElementById('canvas3d-container');
-      if (!container3D) return;
-
-      const w = container3D.clientWidth;
-      const h = container3D.clientHeight;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
-      camera.position.set(0, 0, 8);
-
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(w, h);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      container3D.appendChild(renderer.domElement);
-
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
-      scene.add(ambientLight);
-
-      const pointLight = new THREE.PointLight(0xc2a4ff, 2.5, 20);
-      pointLight.position.set(2, 3, 4);
-      scene.add(pointLight);
-
-      const layers = [4, 5, 5, 2];
-      const nodes = [];
-      const nodeMeshes = [];
-      const connections = [];
-
-      const layerSpacing = 1.6;
-      const startX = -((layers.length - 1) * layerSpacing) / 2;
-
-      layers.forEach((count, lIdx) => {
-        const x = startX + lIdx * layerSpacing;
-        const layerNodes = [];
-        const nodeSpacing = 0.9;
-        const startY = -((count - 1) * nodeSpacing) / 2;
-
-        for (let nIdx = 0; nIdx < count; nIdx++) {
-          const y = startY + nIdx * nodeSpacing;
-          const z = (Math.random() - 0.5) * 0.4;
-
-          const isInput = lIdx === 0;
-          const isOutput = lIdx === layers.length - 1;
-          const size = isInput || isOutput ? 0.11 : 0.08;
-
-          const geom = new THREE.SphereGeometry(size, 16, 16);
-          const mat = new THREE.MeshStandardMaterial({
-            color: isInput ? 0xa87cff : (isOutput ? 0xffffff : 0x8a7e93),
-            emissive: isInput ? 0xa87cff : (isOutput ? 0xffffff : 0x8a7e93),
-            emissiveIntensity: 0.5,
-            roughness: 0.1,
-            metalness: 0.9
-          });
-
-          const mesh = new THREE.Mesh(geom, mat);
-          mesh.position.set(x, y, z);
-          scene.add(mesh);
-          
-          layerNodes.push({ x, y, z, mesh, layer: lIdx });
-          nodeMeshes.push(mesh);
-        }
-        nodes.push(layerNodes);
-      });
-
-      for (let i = 0; i < nodes.length - 1; i++) {
-        const currentLayer = nodes[i];
-        const nextLayer = nodes[i + 1];
-        currentLayer.forEach(fromNode => {
-          nextLayer.forEach(toNode => {
-            const geom = new THREE.BufferGeometry().setFromPoints([
-              new THREE.Vector3(fromNode.x, fromNode.y, fromNode.z),
-              new THREE.Vector3(toNode.x, toNode.y, toNode.z)
-            ]);
-            const mat = new THREE.LineBasicMaterial({
-              color: 0xc2a4ff,
-              transparent: true,
-              opacity: 0.1
-            });
-            const line = new THREE.Line(geom, mat);
-            scene.add(line);
-            connections.push({ from: fromNode, to: toNode, line });
-          });
-        });
-      }
-
-      let pulses = [];
-      const pulseGeom = new THREE.SphereGeometry(0.035, 8, 8);
-      const pulseMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-
-      function spawnPulse(fromNode, toNode) {
-        const mesh = new THREE.Mesh(pulseGeom, pulseMat);
-        mesh.position.set(fromNode.x, fromNode.y, fromNode.z);
-        scene.add(mesh);
-        pulses.push({
-          mesh,
-          from: fromNode,
-          to: toNode,
-          progress: 0,
-          speed: 0.02 + Math.random() * 0.015
-        });
-      }
-
-      setInterval(() => {
-        if(nodes[0] && nodes[1]) {
-          const startNode = nodes[0][Math.floor(Math.random() * nodes[0].length)];
-          const connected = connections.filter(c => c.from === startNode);
-          if(connected.length > 0) {
-            const conn = connected[Math.floor(Math.random() * connected.length)];
-            spawnPulse(conn.from, conn.to);
-          }
-        }
-      }, 500);
-
-      const monitorStream = document.getElementById('monitor-stream');
-      const tokenTokens = ["embedding", "attention", "feedforward", "relu", "matmul", "qk_transpose", "loss", "softmax", "gradient", "weights"];
-      
-      function printMonitorLog(type, text) {
-        if (!monitorStream) return;
-        const line = document.createElement('div');
-        line.className = 'monitor-line';
-        if (type === 'success') line.classList.add('green');
-        if (type === 'accent') line.classList.add('purple');
-        line.textContent = `[${new Date().toLocaleTimeString()}] ${text}`;
-        monitorStream.appendChild(line);
-        if (monitorStream.children.length > 5) {
-          monitorStream.removeChild(monitorStream.firstChild);
-        }
-      }
-
-      const raycaster = new THREE.Raycaster();
-      const mouse = new THREE.Vector2();
-
-      window.addEventListener('click', (e) => {
-        const rect = renderer.domElement.getBoundingClientRect();
-        mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-
-        raycaster.setFromCamera(mouse, camera);
-        const intersects = raycaster.intersectObjects(nodeMeshes);
-
-        if (intersects.length > 0) {
-          const hitMesh = intersects[0].object;
-          let hitNode = null;
-          for (let l = 0; l < nodes.length; l++) {
-            hitNode = nodes[l].find(n => n.mesh === hitMesh);
-            if (hitNode) break;
-          }
-
-          if (hitNode) {
-            hitMesh.material.emissiveIntensity = 2;
-            gsap.to(hitMesh.material, { emissiveIntensity: 0.5, duration: 0.6 });
-            const connected = connections.filter(c => c.from === hitNode);
-            connected.forEach(conn => spawnPulse(conn.from, conn.to));
-            printMonitorLog('accent', `Node Triggered: layer_${hitNode.layer} (Cascade)`);
-          }
-        }
-      });
-
-      let mouseX = 0, mouseY = 0;
-      let targetRotX = 0, targetRotY = 0;
-      container3D.addEventListener('mousemove', (e) => {
-        const rect = container3D.getBoundingClientRect();
-        mouseX = ((e.clientX - rect.left) / rect.width) - 0.5;
-        mouseY = ((e.clientY - rect.top) / rect.height) - 0.5;
-        targetRotY = mouseX * 0.5;
-        targetRotX = mouseY * 0.4;
-      });
-
-      function updateScene() {
-        requestAnimationFrame(updateScene);
-        scene.rotation.y += (targetRotY - scene.rotation.y) * 0.05;
-        scene.rotation.x += (targetRotX - scene.rotation.x) * 0.05;
-
-        for (let i = pulses.length - 1; i >= 0; i--) {
-          const p = pulses[i];
-          p.progress += p.speed;
-          if (p.progress >= 1) {
-            scene.remove(p.mesh);
-            p.mesh.geometry.dispose();
-            pulses.splice(i, 1);
-
-            if (p.to.layer < layers.length - 1 && Math.random() > 0.3) {
-              const connected = connections.filter(c => c.from === p.to);
-              if (connected.length > 0) {
-                const nextConn = connected[Math.floor(Math.random() * connected.length)];
-                spawnPulse(nextConn.from, nextConn.to);
-              }
-            } else if (p.to.layer === layers.length - 1) {
-              const randToken = tokenTokens[Math.floor(Math.random() * tokenTokens.length)];
-              const lossVal = (0.01 + Math.random() * 0.15).toFixed(4);
-              printMonitorLog('success', `Decoded: '${randToken}' | loss: ${lossVal}`);
-            }
-          } else {
-            const currentPos = new THREE.Vector3().lerpVectors(
-              new THREE.Vector3(p.from.x, p.from.y, p.from.z),
-              new THREE.Vector3(p.to.x, p.to.y, p.to.z),
-              p.progress
-            );
-            p.mesh.position.copy(currentPos);
-          }
-        }
-
-        renderer.render(scene, camera);
-      }
-      updateScene();
-
-      window.addEventListener('resize', () => {
-        const wNew = container3D.clientWidth;
-        const hNew = container3D.clientHeight;
-        camera.aspect = wNew / hNew;
-        camera.updateProjectionMatrix();
-        renderer.setSize(wNew, hNew);
-      });
-    }
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>

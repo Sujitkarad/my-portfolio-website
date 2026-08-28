@@ -1,51 +1,1147 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a0a0a">
-<meta name="description" content="Sujit Karad — Computer Engineering student building practical software, DSA solutions and AI/ML projects.">
-<meta name="author" content="Sujit Karad">
-<meta property="og:title" content="Sujit Karad — Computer Engineering Student">
-<meta property="og:description" content="Portfolio, projects and technical skills of Sujit Karad.">
-<title>Sujit Karad — Computer Engineering · AI/ML</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0a0a0a;--panel:#111;--panel2:#151515;--text:#f5f5f5;--muted:#999;--line:#242424;--accent:#b8ff5c;--max:1160px}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.container{width:min(var(--max),calc(100% - 40px));margin:auto}.mono{font-family:"JetBrains Mono",monospace}
-header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;font-size:18px;letter-spacing:-.06em}.brand i{font-style:normal;color:var(--accent)}.links{display:flex;gap:30px;list-style:none}.links a{font-size:13px;color:#a5a5a5;transition:.2s}.links a:hover{color:#fff}.nav-cta{border:1px solid #333;border-radius:7px;padding:8px 13px;font-size:13px}.nav-cta:hover{border-color:#666}.menu{display:none;background:none;border:0;color:#fff;font-size:22px}
-main{padding-top:72px}.hero{min-height:calc(100vh - 72px);display:flex;align-items:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:600px;height:600px;right:-260px;top:50%;transform:translateY(-50%);background:radial-gradient(circle,rgba(184,255,92,.09),transparent 68%);pointer-events:none}.availability{display:inline-flex;align-items:center;gap:9px;border:1px solid #292929;border-radius:999px;padding:7px 11px;color:#aaa;font:500 11px "JetBrains Mono",monospace;margin-bottom:25px}.availability b{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block;box-shadow:0 0 12px rgba(184,255,92,.6)}h1{font-size:clamp(50px,8vw,92px);line-height:.98;letter-spacing:-.075em;max-width:950px}h1 span{color:#8d8d8d}.hero-copy{font-size:18px;color:var(--muted);max-width:650px;margin:28px 0 34px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 17px;border:1px solid #303030;border-radius:8px;font-size:13px;font-weight:600;transition:.2s}.btn.primary{background:#f5f5f5;color:#090909;border-color:#f5f5f5}.btn:hover{transform:translateY(-2px);border-color:#666}.btn.primary:hover{background:#fff}.hero-meta{margin-top:70px;display:flex;gap:42px;flex-wrap:wrap}.meta small{display:block;color:#666;font:500 10px "JetBrains Mono",monospace;margin-bottom:5px}.meta strong{font-size:13px;font-weight:600;color:#ccc}
-section{padding:105px 0;border-bottom:1px solid var(--line)}.section-label{font:500 11px "JetBrains Mono",monospace;color:var(--accent);letter-spacing:.08em;margin-bottom:14px}.section-title{font-size:clamp(30px,4vw,46px);letter-spacing:-.055em;line-height:1.05}.section-intro{color:var(--muted);max-width:560px;margin-top:14px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
-.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.project{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;min-height:270px;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}.project:hover{background:var(--panel2);border-color:#414141;transform:translateY(-4px)}.project-top{display:flex;justify-content:space-between;gap:15px}.project-num{font:500 11px "JetBrains Mono",monospace;color:#666}.project-type{font:500 10px "JetBrains Mono",monospace;color:#777;text-transform:uppercase}.project h3{font-size:25px;letter-spacing:-.04em;margin:25px 0 9px}.project p{font-size:14px;color:#929292;max-width:560px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.tag{font:400 10px "JetBrains Mono",monospace;color:#aaa;border:1px solid #2c2c2c;border-radius:999px;padding:5px 8px}.project-link{margin-top:25px;color:#ccc;font-size:12px;font-weight:600}.project-link:hover{color:var(--accent)}
-.about-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:90px}.about-copy{font-size:17px;color:#a0a0a0}.about-copy p+p{margin-top:18px}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:30px}.fact{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:10px}.fact small{display:block;color:#666;font:500 10px "JetBrains Mono",monospace;margin-bottom:5px}.fact strong{font-size:14px}
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.skill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}.skill-number{color:var(--accent);font:500 11px "JetBrains Mono",monospace}.skill h3{margin:22px 0 8px;font-size:18px}.skill p{color:#888;font-size:13px}.skill-list{margin-top:18px;display:flex;flex-wrap:wrap;gap:7px}.skill-list span{font-size:11px;color:#c4c4c4;background:#181818;border-radius:5px;padding:5px 7px}
-.process{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}.step{padding:25px 20px;border-right:1px solid var(--line)}.step:last-child{border-right:0}.step b{font:500 11px "JetBrains Mono",monospace;color:var(--accent)}.step h3{font-size:16px;margin:18px 0 7px}.step p{font-size:12px;color:#858585}
-.contact{display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:end}.contact h2{font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-.07em}.contact p{color:#888;max-width:550px;margin-top:18px}.contact-links{display:flex;flex-direction:column;gap:8px}.contact-links a{border-bottom:1px solid #292929;padding:13px 0;color:#ccc;font-size:13px;display:flex;justify-content:space-between}.contact-links a:hover{color:var(--accent);border-color:#444}
-footer{padding:28px 0;color:#666;font:400 10px "JetBrains Mono",monospace;display:flex;justify-content:space-between;gap:20px}
-.reveal{opacity:0;transform:translateY(14px);animation:reveal .7s ease forwards}.delay1{animation-delay:.1s}.delay2{animation-delay:.2s}@keyframes reveal{to{opacity:1;transform:none}}
-@media(max-width:800px){.links{display:none}.nav-cta{display:none}.menu{display:block}.hero{min-height:calc(100vh - 72px)}.hero-meta{margin-top:50px;gap:24px}.projects,.skills{grid-template-columns:1fr}.about-grid,.contact{grid-template-columns:1fr;gap:40px}.process{grid-template-columns:1fr 1fr}.step:nth-child(2){border-right:0}.step{border-bottom:1px solid var(--line)}section{padding:78px 0}.section-head{display:block}.section-head .section-intro{margin-top:12px}.contact-links{margin-top:10px}}
-@media(max-width:480px){.container{width:calc(100% - 28px)}h1{font-size:50px}.hero-copy{font-size:16px}.actions .btn{width:100%;justify-content:center}.facts{grid-template-columns:1fr}.process{grid-template-columns:1fr}.step,.step:nth-child(2){border-right:0}.project{padding:22px}.project h3{font-size:22px}footer{display:block}footer span{display:block;margin-top:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{animation:none;opacity:1;transform:none}.project,.btn{transition:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sujit Karad — AI & Software Engineer</title>
+  
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="Portfolio of Sujit Karad, AI & Software Engineer specializing in Machine Learning, Deep Learning, LLM Pipelines, and Backend Systems.">
+  <meta name="keywords" content="Sujit Karad, AI Engineer, Software Engineer, Machine Learning, PyTorch, Deep Learning, Computer Engineering">
+  <meta name="author" content="Sujit Karad">
+  
+  <!-- OpenGraph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sujitkarad0.netlify.app/">
+  <meta property="og:title" content="Sujit Karad — AI & Software Engineer">
+  <meta property="og:description" content="Personal portfolio and engineering projects of Sujit Karad.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- CSS VARIABLES & DESIGN SYSTEM ---------- */
+    :root {
+      --bg: #090d16;
+      --bg-surface: #0f172a;
+      --bg-surface-hover: #1e293b;
+      --border: #1e293b;
+      --border-focus: #3b82f6;
+      
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-light: rgba(59, 130, 246, 0.1);
+      
+      --success: #10b981;
+      --success-light: rgba(16, 185, 129, 0.12);
+      
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-full: 9999px;
+      
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Selection */
+    ::selection {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Links */
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- NAVIGATION BAR ---------- */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--success);
+      background: var(--success-light);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--success);
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-resume {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent);
+      padding: 7px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-resume:hover {
+      background: var(--accent-hover);
+    }
+
+    /* ---------- HERO SECTION ---------- */
+    section.hero {
+      padding: 90px 0 70px;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-light);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      margin-bottom: 20px;
+    }
+
+    h1.hero-title {
+      font-size: clamp(38px, 5vw, 54px);
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    h2.hero-subtitle {
+      font-size: clamp(18px, 2.5vw, 22px);
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .hero-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+    }
+
+    .hero-meta-item svg {
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: var(--radius-md);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--text-muted);
+      transform: translateY(-1px);
+    }
+
+    /* ---------- SECTION LAYOUT ---------- */
+    section {
+      padding: 70px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+    }
+
+    /* ---------- ABOUT SECTION ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+    }
+
+    .about-text p {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .about-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .about-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .about-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .about-list li svg {
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* ---------- SKILLS SECTION ---------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .skill-category {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: border-color 0.2s ease;
+    }
+
+    .skill-category:hover {
+      border-color: var(--border-focus);
+    }
+
+    .skill-cat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .skill-cat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .skill-cat-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: var(--radius-md);
+      transition: all 0.2s ease;
+    }
+
+    .skill-category:hover .skill-pill {
+      color: var(--text-primary);
+    }
+
+    /* ---------- PROJECTS SECTION ---------- */
+    .projects-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      transition: border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-focus);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .project-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .project-role {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .project-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .project-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      background: rgba(9, 13, 22, 0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .highlight-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .highlight-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .highlight-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .project-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-surface-hover);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: var(--radius-md);
+    }
+
+    .project-link-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* ---------- EDUCATION & EXPERIENCE ---------- */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .timeline-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .timeline-left h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .timeline-left p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .timeline-period {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+    }
+
+    /* ---------- CONTACT SECTION ---------- */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .contact-info h3 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .contact-info p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .contact-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.2s ease;
+    }
+
+    .contact-card:hover {
+      border-color: var(--border-focus);
+      background: var(--bg-surface-hover);
+      transform: translateX(3px);
+    }
+
+    .contact-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .contact-card-text h4 {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-card-text p {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.95);
+    }
+
+    .footer-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* ---------- RESPONSIVENESS ---------- */
+    @media (max-width: 860px) {
+      .about-grid, .skills-grid, .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .project-highlights {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+      section.hero {
+        padding: 60px 0 40px;
+      }
+      section {
+        padding: 50px 0;
+      }
+    }
+  </style>
 </head>
 <body>
-<header><div class="container"><nav aria-label="Primary navigation"><a class="brand" href="#top">SK<i>.</i></a><ul class="links"><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul><a class="nav-cta" href="#contact">Let's talk ↗</a><button class="menu" aria-label="Open navigation" onclick="toggleMenu()">☰</button></nav></div></header>
-<main id="top">
-<section class="hero"><div class="container"><div class="reveal"><div class="availability"><b></b> OPEN TO INTERNSHIPS & PROJECTS</div></div><div class="reveal delay1"><h1>Sujit Karad<br><span>computer engineering student.</span></h1><p class="hero-copy">I build practical software and explore AI/ML while sharpening my problem-solving skills through DSA. Focused on learning, building and improving every day.</p><div class="actions"><a class="btn primary" href="#work">View selected work ↓</a><a class="btn" href="https://github.com/Sujitkarad" target="_blank" rel="noreferrer">GitHub ↗</a></div><div class="hero-meta"><div class="meta"><small>FOCUS</small><strong>DSA · AI/ML</strong></div><div class="meta"><small>PRIMARY</small><strong>Python</strong></div><div class="meta"><small>BASED IN</small><strong>India</strong></div></div></div></div></section>
-<section id="work"><div class="container"><div class="section-head"><div><div class="section-label">01 / SELECTED WORK</div><h2 class="section-title">Projects with a purpose.</h2></div><p class="section-intro">A selection of projects where I’ve applied development, product thinking and AI/ML concepts to real-world ideas.</p></div><div class="projects">
-<article class="project"><div><div class="project-top"><span class="project-num">01</span><span class="project-type">AgriTech</span></div><h3>Agri Nirvana</h3><p>A farmer-focused digital platform designed to bring useful agricultural tools, insights and decision support into one accessible experience.</p><div class="tags"><span class="tag">AI/ML</span><span class="tag">AgTech</span><span class="tag">Web</span></div></div><a class="project-link" href="https://github.com/Sujitkarad/agri-nirvana" target="_blank" rel="noreferrer">View source ↗</a></article>
-<article class="project"><div><div class="project-top"><span class="project-num">02</span><span class="project-type">Mobility</span></div><h3>Shirdi Ride</h3><p>A local ride-booking concept focused on simple booking, transparent pricing and a better travel experience around Shirdi.</p><div class="tags"><span class="tag">Product</span><span class="tag">Frontend</span><span class="tag">UX</span></div></div><a class="project-link" href="https://github.com/Sujitkarad/ShirdiRide" target="_blank" rel="noreferrer">View source ↗</a></article>
-<article class="project"><div><div class="project-top"><span class="project-num">03</span><span class="project-type">Learning</span></div><h3>Internship Training App</h3><p>A learning-platform concept for organizing internship training and practice with a modern full-stack application workflow.</p><div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">MongoDB</span></div></div><a class="project-link" href="https://github.com/Sujitkarad/internship-training-app" target="_blank" rel="noreferrer">View source ↗</a></article>
-<article class="project"><div><div class="project-top"><span class="project-num">04</span><span class="project-type">Portfolio</span></div><h3>Personal Portfolio</h3><p>A fast, responsive personal site designed to present my work, technical direction and learning journey without unnecessary visual clutter.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></div><a class="project-link" href="https://github.com/Sujitkarad/my-portfolio-website" target="_blank" rel="noreferrer">View source ↗</a></article>
-</div></div></section>
-<section id="about"><div class="container"><div class="about-grid"><div><div class="section-label">02 / ABOUT</div><h2 class="section-title">Learning deeply.<br>Building consistently.</h2></div><div class="about-copy"><p>I’m a Computer Engineering student interested in solving problems with code and turning ideas into useful products. My current priority is building strong DSA fundamentals while developing a solid AI/ML foundation.</p><p>I prefer clean interfaces, readable code and projects that solve a real problem. I’m still early in my journey—and that’s exactly why I’m focused on consistency over shortcuts.</p><div class="facts"><div class="fact"><small>EDUCATION</small><strong>Computer Engineering</strong></div><div class="fact"><small>PROBLEM SOLVING</small><strong>DSA · OOP</strong></div><div class="fact"><small>AI/ML</small><strong>Python · NumPy · Pandas</strong></div><div class="fact"><small>DEVELOPMENT</small><strong>React · Next.js · Git</strong></div></div></div></div></div></section>
-<section id="skills"><div class="container"><div class="section-head"><div><div class="section-label">03 / SKILLS</div><h2 class="section-title">My current toolkit.</h2></div><p class="section-intro">Strong fundamentals first. Tools come second—and only when they help me build something useful.</p></div><div class="skills"><div class="skill"><span class="skill-number">01 / CORE</span><h3>DSA & Problem Solving</h3><p>Building algorithmic thinking through structured practice and fundamentals.</p><div class="skill-list"><span>Arrays</span><span>Strings</span><span>Sorting</span><span>Searching</span><span>OOP</span></div></div><div class="skill"><span class="skill-number">02 / AI</span><h3>AI & Machine Learning</h3><p>Developing practical foundations for data analysis and machine learning.</p><div class="skill-list"><span>Python</span><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Scikit-learn</span></div></div><div class="skill"><span class="skill-number">03 / BUILD</span><h3>Software Development</h3><p>Building responsive applications and working with modern development workflows.</p><div class="skill-list"><span>HTML/CSS</span><span>JavaScript</span><span>React</span><span>Next.js</span><span>Git</span></div></div></div></div></section>
-<section><div class="container"><div class="section-label">04 / HOW I WORK</div><h2 class="section-title" style="margin-bottom:35px">Simple process. Better output.</h2><div class="process"><div class="step"><b>01</b><h3>Understand</h3><p>Define the actual problem before writing code.</p></div><div class="step"><b>02</b><h3>Build</h3><p>Start simple and turn the idea into a working version.</p></div><div class="step"><b>03</b><h3>Improve</h3><p>Test, debug and remove unnecessary complexity.</p></div><div class="step"><b>04</b><h3>Ship</h3><p>Deploy it, document it and learn from the result.</p></div></div></div></section>
-<section id="contact"><div class="container"><div class="contact"><div><div class="section-label">05 / CONTACT</div><h2>Let’s build something useful.</h2><p>Interested in working together, discussing an internship or just talking technology? Reach out.</p></div><div class="contact-links"><a href="https://github.com/Sujitkarad" target="_blank" rel="noreferrer"><span>GitHub</span><span>↗</span></a><a href="https://www.linkedin.com/in/sujit-karad-692b06370" target="_blank" rel="noreferrer"><span>LinkedIn</span><span>↗</span></a><a href="mailto:sujitkarad@example.com"><span>Email</span><span>↗</span></a></div></div></div></section>
-</main>
-<footer><div class="container"><span>© <span id="year"></span> Sujit Karad</span><span>Designed & built with HTML, CSS & JavaScript.</span></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();function toggleMenu(){const n=document.querySelector('.links');const open=n.dataset.open==='1';n.dataset.open=open?'0':'1';n.style.display=open?'none':'flex';if(!open){n.style.position='absolute';n.style.top='72px';n.style.left='0';n.style.right='0';n.style.padding='18px 20px';n.style.background='#0a0a0a';n.style.flexDirection='column';n.style.borderBottom='1px solid #242424'}}document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=800)toggleMenu()}));</script>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="#" class="nav-brand">
+        <span>Sujit Karad</span>
+        <span class="status-badge">
+          <span class="status-dot"></span>
+          Available for Roles
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn-resume">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Resume
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-tag">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Computer Engineering Undergraduate & AI Engineer
+          </div>
+
+          <h1 class="hero-title">Engineering Intelligent Systems & Scalable ML Architectures</h1>
+          
+          <h2 class="hero-subtitle">
+            Specializing in Deep Learning, Large Language Models (LLMs), Agentic RAG Pipelines, and MLOps.
+          </h2>
+
+          <p class="hero-desc">
+            Computer Engineering student at Sanjivani College of Engineering (SPPU) focused on building production-grade AI pipelines, optimizing deep neural network inferences, and engineering zero-dependency backend systems.
+          </p>
+
+          <div class="hero-meta-grid">
+            <div class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+              Sanjivani College of Engineering, SPPU
+            </div>
+            <div class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Maharashtra, India
+            </div>
+            <div class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              PyTorch · LangChain · Python · C++
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              View Featured Projects
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/sujit-karad-692b06370" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">01. Overview</p>
+          <h2 class="section-title">About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              I am an engineering student pursuing my Bachelor of Engineering in Computer Engineering at Sanjivani College of Engineering, Savitribai Phule Pune University. My core academic and technical focus centers on the intersection of deep learning architectures, Large Language Model orchestration, and systems performance.
+            </p>
+            <p>
+              I am dedicated to engineering production-grade software solutions rather than surface-level wrappers. I actively dissect model weight quantizations, build graph-augmented retrieval pipelines (Graph RAG), implement custom neural architectures from scratch, and develop high-throughput APIs.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h3>Key Focus Areas</h3>
+            <ul class="about-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Agentic AI & RAG</strong>: Multi-agent orchestration, Neo4j knowledge graphs, and hybrid semantic vector search.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Model Optimization</strong>: INT8/FP16 quantization, ONNX Runtime, and edge acceleration.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Backend & Systems</strong>: High-throughput FastAPI services, Dockerization, and zero-dependency tooling.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">02. Capabilities</p>
+          <h2 class="section-title">Technical Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <!-- ML & Deep Learning -->
+          <div class="skill-category">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+              </div>
+              <h3 class="skill-cat-title">Machine Learning & Deep Learning</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-pill">PyTorch</span>
+              <span class="skill-pill">TensorFlow</span>
+              <span class="skill-pill">Scikit-Learn</span>
+              <span class="skill-pill">NumPy & Pandas</span>
+              <span class="skill-pill">OpenCV</span>
+              <span class="skill-pill">Neural Net Design</span>
+              <span class="skill-pill">CUDA Basics</span>
+            </div>
+          </div>
+
+          <!-- LLMs & GenAI -->
+          <div class="skill-category">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              </div>
+              <h3 class="skill-cat-title">LLMs, Generative AI & RAG</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-pill">Transformers</span>
+              <span class="skill-pill">Hugging Face</span>
+              <span class="skill-pill">LangChain</span>
+              <span class="skill-pill">LlamaIndex</span>
+              <span class="skill-pill">CrewAI</span>
+              <span class="skill-pill">Neo4j Graph DB</span>
+              <span class="skill-pill">ChromaDB Vector DB</span>
+              <span class="skill-pill">PEFT / LoRA</span>
+            </div>
+          </div>
+
+          <!-- Software & Backend -->
+          <div class="skill-category">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </div>
+              <h3 class="skill-cat-title">Languages & Backend Systems</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">C / C++</span>
+              <span class="skill-pill">FastAPI</span>
+              <span class="skill-pill">RESTful APIs</span>
+              <span class="skill-pill">SQL & Relational DBs</span>
+              <span class="skill-pill">JavaScript (ES6+)</span>
+              <span class="skill-pill">Data Structures & Algo</span>
+            </div>
+          </div>
+
+          <!-- Infrastructure & MLOps -->
+          <div class="skill-category">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+              </div>
+              <h3 class="skill-cat-title">MLOps, DevOps & Tooling</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-pill">Docker</span>
+              <span class="skill-pill">Git & GitHub</span>
+              <span class="skill-pill">Linux & Bash</span>
+              <span class="skill-pill">ONNX Runtime</span>
+              <span class="skill-pill">vLLM & Ollama</span>
+              <span class="skill-pill">CI/CD Pipelines</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS SECTION -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">03. Portfolio</p>
+          <h2 class="section-title">Featured Engineering Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <div class="project-card">
+            <div class="project-header">
+              <h3 class="project-title">Agentic Graph RAG Orchestrator</h3>
+              <span class="project-role">Multi-Agent Semantic Pipeline</span>
+            </div>
+
+            <p class="project-desc">
+              An enterprise-oriented Retrieval-Augmented Generation system designed to eliminate context loss on multi-hop queries. Combines document knowledge mapping in Neo4j with vector similarity searching in ChromaDB. Router agents dynamically plan execution routes and synthesize answers.
+            </p>
+
+            <div class="project-highlights">
+              <div class="highlight-item">
+                <span class="highlight-title">Technical Problem</span>
+                <p class="highlight-desc">Vector searches fail on complex relational questions requiring connections across disjoint documents.</p>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-title">Engineered Solution</span>
+                <p class="highlight-desc">Implemented LangChain router agents with Cypher traversals in Neo4j, yielding a 35% latency drop and 42% higher multi-hop accuracy.</p>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">LangChain</span>
+                <span class="project-tag">Neo4j</span>
+                <span class="project-tag">ChromaDB</span>
+                <span class="project-tag">FastAPI</span>
+              </div>
+              <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                View Repository
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card">
+            <div class="project-header">
+              <h3 class="project-title">Edge-Quantized Object Detector</h3>
+              <span class="project-role">Edge Vision / Low-Latency Systems</span>
+            </div>
+
+            <p class="project-desc">
+              A high-efficiency real-time object detection engine configured for resource-constrained hardware. Custom YOLOv8 network layers quantized to INT8 precision and executed via multi-threaded C++ OpenCV loops and ONNX Runtime optimizations.
+            </p>
+
+            <div class="project-highlights">
+              <div class="highlight-item">
+                <span class="highlight-title">Technical Problem</span>
+                <p class="highlight-desc">Float32 model weights cause extreme CPU thermal throttling and frame drops on low-power edge nodes.</p>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-title">Engineered Solution</span>
+                <p class="highlight-desc">Quantized weights to INT8 and wrote CUDA pre-processing in C++, achieving a steady 24 FPS edge inference rate.</p>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="project-tag">C++</span>
+                <span class="project-tag">CUDA</span>
+                <span class="project-tag">ONNX Runtime</span>
+                <span class="project-tag">YOLOv8</span>
+                <span class="project-tag">OpenCV</span>
+              </div>
+              <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                View Repository
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card">
+            <div class="project-header">
+              <h3 class="project-title">finance-manager</h3>
+              <span class="project-role">CLI Systems / Cryptographic Security</span>
+            </div>
+
+            <p class="project-desc">
+              A zero-dependency local command-line financial ledger engineered in Python. Ensures 100% offline data integrity and user privacy using custom cryptographic hashing and sanitized JSON flat-file storage.
+            </p>
+
+            <div class="project-highlights">
+              <div class="highlight-item">
+                <span class="highlight-title">Technical Problem</span>
+                <p class="highlight-desc">Cloud-based trackers introduce privacy leaks, remote dependencies, and telemetry overhead.</p>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-title">Engineered Solution</span>
+                <p class="highlight-desc">Built a zero-dependency CLI tracking utility with custom validation and cryptographic hashing mechanisms.</p>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Cryptography</span>
+                <span class="project-tag">CLI</span>
+                <span class="project-tag">Data Security</span>
+              </div>
+              <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                View Repository
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & EXPERIENCE SECTION -->
+    <section id="education">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">04. Background</p>
+          <h2 class="section-title">Education & Milestones</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-left">
+              <h3>Bachelor of Engineering in Computer Engineering</h3>
+              <p>Sanjivani College of Engineering, Savitribai Phule Pune University (SPPU)</p>
+            </div>
+            <span class="timeline-period">2023 — Present</span>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-left">
+              <h3>Self-Directed AI & Systems Research</h3>
+              <p>Building open-source machine learning pipelines, agent frameworks, and quantized inference loops</p>
+            </div>
+            <span class="timeline-period">2024 — Present</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <p class="section-label">05. Connect</p>
+            <h3>Let's Collaborate</h3>
+            <p>
+              I am open to discuss AI Engineering roles, research internships, open-source projects, or engineering collaborations. Feel free to connect directly through any channel below.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <a href="https://www.linkedin.com/in/sujit-karad-692b06370" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <div class="contact-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </div>
+              <div class="contact-card-text">
+                <h4>LinkedIn</h4>
+                <p>linkedin.com/in/sujit-karad-692b06370</p>
+              </div>
+            </a>
+
+            <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <div class="contact-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </div>
+              <div class="contact-card-text">
+                <h4>GitHub</h4>
+                <p>github.com/Sujitkarad</p>
+              </div>
+            </a>
+
+            <a href="https://sujitkarad0.netlify.app/" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <div class="contact-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              </div>
+              <div class="contact-card-text">
+                <h4>Live Deployment</h4>
+                <p>sujitkarad0.netlify.app</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-wrapper">
+      <div>&copy; <span id="year">2026</span> Sujit Karad. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/sujit-karad-692b06370" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://sujitkarad0.netlify.app/" target="_blank" rel="noopener noreferrer">Live Site</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
