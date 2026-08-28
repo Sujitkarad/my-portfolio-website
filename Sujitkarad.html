@@ -3,19 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sujit Karad — AI Engineer</title>
-  <meta name="description" content="Portfolio and technical projects of Sujit Karad, AI Engineer focusing on foundation models, autonomous agents, RAG pipelines, and ML systems.">
+  <title>Sujit Karad — AI & Systems Engineer</title>
   
-  <!-- Typography & CDN Resources -->
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="Portfolio of Sujit Karad, AI Engineer specializing in Machine Learning, Deep Learning, Large Language Models, Multi-Agent Systems, and MLOps.">
+  <meta name="keywords" content="Sujit Karad, AI Engineer, Machine Learning, Deep Learning, LLM, PyTorch, Agentic AI, RAG, Three.js, Portfolio">
+  <meta name="author" content="Sujit Karad">
+  
+  <!-- OpenGraph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sujitkarad0.netlify.app/">
+  <meta property="og:title" content="Sujit Karad — AI & Systems Engineer">
+  <meta property="og:description" content="Explore neural network architectures, agentic pipelines, RAG systems, and interactive 3D visualizations.">
+  
+  <!-- Typography & Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
-  <!-- GSAP for advanced animations -->
+  <!-- Libraries (GSAP & Three.js) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-  <!-- Three.js Global Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <style>
@@ -27,7 +34,7 @@
       --text-color: #eae5ec;
       --text-muted: #8a7e93;
       --border-color: rgba(194, 164, 255, 0.08);
-      --border-glow: rgba(194, 164, 255, 0.2);
+      --border-glow: rgba(194, 164, 255, 0.25);
       --card-bg: rgba(12, 9, 15, 0.7);
       --card-bg-hover: rgba(22, 17, 27, 0.9);
       --font-sans: 'Geist', -apple-system, sans-serif;
@@ -78,7 +85,7 @@
     a {
       color: inherit;
       text-decoration: none;
-      transition: color 0.3s ease;
+      transition: color 0.3s ease, border-color 0.3s ease;
     }
     a:hover {
       color: var(--accent-color);
@@ -195,6 +202,7 @@
       font-weight: 800;
       letter-spacing: -0.5px;
       text-transform: uppercase;
+      font-family: var(--font-mono);
     }
     .loaderGame {
       display: flex;
@@ -414,9 +422,14 @@
     .nav-brand .dot {
       color: var(--accent-color);
     }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
     .nav-links {
       display: flex;
-      gap: 28px;
+      gap: 24px;
       list-style: none;
     }
     .nav-links a {
@@ -429,6 +442,24 @@
     .nav-links a::before {
       content: "./";
       color: rgba(194, 164, 255, 0.3);
+    }
+    .btn-nav-resume {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--bg-color);
+      background: var(--accent-color);
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-nav-resume:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 15px var(--border-glow);
+      color: var(--bg-color);
     }
 
     /* ---------- MAIN WRAPPER ---------- */
@@ -508,15 +539,54 @@
       color: var(--text-color);
       font-size: 18px;
       line-height: 1.5;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       font-weight: 400;
       opacity: 0.95;
     }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .hero-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .hero-btn.primary {
+      background: var(--accent-color);
+      color: var(--bg-color);
+      box-shadow: 0 0 20px rgba(194, 164, 255, 0.2);
+    }
+    .hero-btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(194, 164, 255, 0.4);
+      color: var(--bg-color);
+    }
+    .hero-btn.secondary {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+    }
+    .hero-btn.secondary:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+      transform: translateY(-2px);
+    }
+
     .now-building {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
       font-family: var(--font-mono);
       font-size: 13px;
     }
@@ -539,7 +609,85 @@
       color: var(--accent-color);
     }
 
-    /* 3D Visual and Token Stream Column */
+    /* Terminal */
+    .terminal {
+      background: rgba(10, 7, 13, 0.85);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .term-bar {
+      background: rgba(18, 13, 23, 0.9);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .term-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .term-dot.r { background: #ff5f56; }
+    .term-dot.y { background: #ffbd2e; }
+    .term-dot.g { background: #27c93f; }
+    .term-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+    .term-body {
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      min-height: 90px;
+      max-height: 140px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .term-line { line-height: 1.4; }
+    .term-line .prompt { color: #8ae0a4; }
+    .term-line .path { color: var(--accent-color); }
+    .term-line.out { color: var(--text-muted); }
+    .term-line.out.success { color: #8ae0a4; }
+    .term-line.out.err { color: #ff6b6b; }
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      padding: 8px 14px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      gap: 8px;
+    }
+    .term-input-row input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      flex: 1;
+    }
+    .term-hint {
+      padding: 0 14px 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+    .term-hint kbd {
+      background: rgba(194, 164, 255, 0.1);
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: var(--accent-color);
+    }
+
+    /* 3D Visual & Token Monitor */
     .hero-visual-panel {
       display: flex;
       flex-direction: column;
@@ -599,159 +747,45 @@
     .monitor-line.green { color: #8ae0a4; }
     .monitor-line.purple { color: var(--accent-color); }
 
-    /* Interactive Terminal */
-    .terminal {
-      background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
-      width: 100%;
-    }
-    .term-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 20px;
-      background: rgba(14, 10, 18, 0.9);
-      border-bottom: 1px solid var(--border-color);
-      position: relative;
-    }
-    .term-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .term-dot.r { background: #E25555; }
-    .term-dot.y { background: #E2B155; }
-    .term-dot.g { background: #4FBF6B; }
-    .term-title {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-    .term-body {
-      padding: 20px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      min-height: 160px;
-      max-height: 240px;
-      overflow-y: auto;
-      line-height: 1.5;
-    }
-    .term-line {
-      white-space: pre-wrap;
-      word-break: break-word;
-      margin-bottom: 6px;
-    }
-    .term-line .prompt { color: var(--accent-color); }
-    .term-line .path { color: #a2cfff; }
-    .term-line .out { color: var(--text-muted); }
-    .term-line .out.err { color: #ffd27c; }
-    .term-line .out.success { color: #8ae0a4; }
-    .term-input-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 0 20px 20px;
-      background: transparent;
-    }
-    .term-input-row .prompt, .term-input-row .path {
-      font-family: var(--font-mono);
-      font-size: 13px;
-    }
-    .term-input-row .prompt { color: var(--accent-color); }
-    .term-input-row .path { color: #a2cfff; }
-    #term-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text-color);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      caret-color: var(--accent-color);
-    }
-    #term-input:focus { outline: none; }
-    .term-hint {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      padding: 10px 20px;
-      background: rgba(14, 10, 18, 0.4);
-      border-top: 1px solid var(--border-color);
-      opacity: 0.8;
-    }
-    .term-hint kbd {
-      background: rgba(194, 164, 255, 0.08);
-      border: 1px solid var(--border-color);
-      border-radius: 4px;
-      padding: 1px 4px;
-      color: var(--accent-color);
-    }
-
     /* ---------- PROFILE / ABOUT ---------- */
     .profile-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 40px;
+      gap: 30px;
     }
     .profile-card {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 30px;
-      height: 100%;
+      padding: 36px;
+      transition: border-color 0.3s;
+    }
+    .profile-card:hover {
+      border-color: var(--border-glow);
     }
     .profile-card h3 {
       font-size: 20px;
       font-weight: 600;
-      margin-bottom: 20px;
-      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+      color: #fff;
     }
-    .profile-text {
+    .profile-text p {
       color: var(--text-muted);
-      font-size: 15px;
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      margin-bottom: 14px;
     }
     .kg-visual {
-      background: rgba(14, 10, 18, 0.4);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 20px;
       position: relative;
-      height: 240px;
-      overflow: hidden;
+      height: 220px;
+      border: 1px dashed var(--border-color);
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-items: center;
+      padding: 20px;
     }
-    .kg-visual-node {
-      position: absolute;
-      padding: 6px 12px;
-      background: rgba(194, 164, 255, 0.08);
-      border: 1px solid var(--border-color);
-      border-radius: 30px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--accent-color);
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    .kg-visual-node:hover {
-      background: var(--accent-color);
-      color: #070509;
-      box-shadow: 0 0 15px var(--accent-color);
-      transform: scale(1.05);
-    }
-    
-    /* Dynamic positions for KG nodes */
-    .node-1 { top: 30px; left: 40px; }
-    .node-2 { top: 90px; left: 160px; }
-    .node-3 { top: 40px; right: 40px; }
-    .node-4 { bottom: 40px; left: 30px; }
-    .node-5 { bottom: 80px; right: 120px; }
-    .node-6 { bottom: 30px; right: 30px; }
-    
     .kg-lines-svg {
       position: absolute;
       top: 0;
@@ -759,84 +793,92 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 0;
+    }
+    .kg-visual-node {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-color);
+      background: rgba(194, 164, 255, 0.08);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      z-index: 2;
+    }
+    .kg-visual-node:hover {
+      background: var(--accent-color);
+      color: var(--bg-color);
+      transform: scale(1.05);
     }
 
-    /* ---------- INTERACTIVE TECH RADAR ---------- */
+    /* ---------- CAPABILITY RADAR ---------- */
     .radar-container {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1fr 1fr;
       gap: 40px;
       align-items: center;
     }
     .radar-svg-wrap {
-      width: 100%;
-      aspect-ratio: 1;
-      max-width: 500px;
-      margin: 0 auto;
-      background: rgba(14, 10, 18, 0.4);
-      border: 1px solid var(--border-color);
-      border-radius: 50%;
-      padding: 10px;
-      position: relative;
+      display: flex;
+      justify-content: center;
     }
     .radar-svg {
       width: 100%;
-      height: 100%;
+      max-width: 380px;
+      height: auto;
+    }
+    .radar-quadrant-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      fill: var(--text-muted);
+      letter-spacing: 1px;
     }
     .radar-dot {
       fill: var(--accent-color);
       cursor: pointer;
-      transition: r 0.2s, fill 0.2s, filter 0.2s;
+      transition: r 0.2s, fill 0.2s;
     }
     .radar-dot:hover {
+      r: 8;
       fill: #fff;
-      r: 7px;
-      filter: drop-shadow(0 0 8px var(--accent-color));
-    }
-    .radar-quadrant-label {
-      font-family: var(--font-mono);
-      font-size: 8px;
-      fill: var(--text-muted);
-      opacity: 0.6;
     }
     .radar-info-card {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 35px;
-      min-height: 380px;
+      border-radius: 12px;
+      padding: 36px;
+      min-height: 240px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
     .radar-info-empty {
       color: var(--text-muted);
-      text-align: center;
-      font-size: 15px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
     }
-    .radar-info-content {
-      display: none;
-    }
+    .radar-info-content { display: none; }
     .radar-info-title {
       font-size: 24px;
       font-weight: 600;
-      margin-bottom: 6px;
       color: #fff;
+      margin-bottom: 6px;
     }
     .radar-info-category {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
       color: var(--accent-color);
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
     .radar-info-desc {
       color: var(--text-muted);
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.6;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .radar-info-tags {
       display: flex;
@@ -844,130 +886,118 @@
       gap: 8px;
     }
 
-    /* ---------- PROJECTS ---------- */
+    /* ---------- FEATURED PROJECTS ---------- */
     .projects-list {
       display: flex;
       flex-direction: column;
-      gap: 50px;
+      gap: 40px;
     }
     .project-card {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 40px;
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: border-color 0.3s;
     }
     .project-card:hover {
       border-color: var(--border-glow);
-      background: var(--card-bg-hover);
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
     }
     .project-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 16px;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
     .project-title {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
+      font-size: 24px;
+      font-weight: 600;
       color: #fff;
     }
     .project-meta {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
       color: var(--accent-color);
       text-transform: uppercase;
+      letter-spacing: 1.5px;
     }
     .project-grid-inner {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
-    }
-    .project-desc-block {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
+      gap: 30px;
     }
     .project-section-subtitle {
+      font-family: var(--font-mono);
       font-size: 11px;
       text-transform: uppercase;
-      font-family: var(--font-mono);
-      color: var(--accent-color);
       letter-spacing: 1.5px;
-      margin-bottom: 4px;
+      color: var(--accent-color);
+      margin-bottom: 6px;
     }
     .project-text {
       color: var(--text-muted);
-      font-size: 14.5px;
+      font-size: 14px;
       line-height: 1.6;
+      margin-bottom: 18px;
     }
     .project-metrics {
       display: flex;
-      gap: 30px;
-      margin-top: 10px;
-    }
-    .project-metric-item {
-      display: flex;
-      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 24px;
     }
     .project-metric-val {
-      font-size: 28px;
+      font-size: 22px;
       font-weight: 700;
       color: #fff;
       font-family: var(--font-mono);
+      display: block;
     }
     .project-metric-lbl {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 1px;
     }
     .project-links {
       display: flex;
-      gap: 16px;
-      margin-top: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
     }
     .project-btn {
-      padding: 10px 20px;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.3s;
-      background: rgba(194, 164, 255, 0.04);
-    }
-    .project-btn:hover {
-      border-color: var(--accent-color);
-      background: rgba(194, 164, 255, 0.1);
-      box-shadow: 0 0 10px rgba(194, 164, 255, 0.1);
-    }
-
-    /* Architecture Visualizer */
-    .project-arch {
-      background: rgba(14, 10, 18, 0.5);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 24px;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--accent-color);
-      overflow-x: auto;
+      padding: 8px 16px;
+      border-radius: 6px;
+      background: rgba(194, 164, 255, 0.08);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-color);
+      transition: all 0.2s;
+    }
+    .project-btn:hover {
+      background: var(--accent-color);
+      color: var(--bg-color);
+      border-color: var(--accent-color);
+    }
+    .project-arch {
+      background: rgba(5, 3, 6, 0.9);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #8ae0a4;
       white-space: pre;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 240px;
-      line-height: 1.4;
+      overflow-x: auto;
+      line-height: 1.5;
     }
 
-    /* ---------- LEDGER / EXPERIMENTS ---------- */
+    /* ---------- EXPERIMENTS ---------- */
     .experiments-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -978,29 +1008,28 @@
       border: 1px solid var(--border-color);
       border-radius: 12px;
       padding: 28px;
-      transition: border-color 0.3s, background 0.3s;
+      transition: border-color 0.3s;
     }
     .exp-card:hover {
       border-color: var(--border-glow);
-      background: var(--card-bg-hover);
     }
     .exp-date {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10px;
       color: var(--accent-color);
       margin-bottom: 8px;
     }
     .exp-title {
       font-size: 18px;
       font-weight: 600;
-      margin-bottom: 12px;
       color: #fff;
+      margin-bottom: 10px;
     }
     .exp-desc {
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.6;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .exp-tags {
       display: flex;
@@ -1016,7 +1045,7 @@
       border-radius: 4px;
     }
 
-    /* ---------- GITHUB STATS DASHBOARD ---------- */
+    /* ---------- STATS & HEATMAP ---------- */
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1.5fr;
@@ -1093,12 +1122,10 @@
     .heatmap-cell:hover {
       outline: 1px solid var(--accent-color);
     }
-    /* shades of heatmap */
     .heatmap-level-1 { background-color: #271a38; }
     .heatmap-level-2 { background-color: #4c326e; }
     .heatmap-level-3 { background-color: #7f55b5; }
     .heatmap-level-4 { background-color: var(--accent-color); }
-
     .heatmap-tooltip {
       position: absolute;
       bottom: 100%;
@@ -1116,11 +1143,9 @@
       z-index: 10;
       border: 1px solid var(--border-color);
     }
-    .heatmap-cell:hover .heatmap-tooltip {
-      opacity: 1;
-    }
+    .heatmap-cell:hover .heatmap-tooltip { opacity: 1; }
 
-    /* ---------- ENGINEERING ROADMAP ---------- */
+    /* ---------- ROADMAP ---------- */
     .roadmap-timeline {
       position: relative;
       max-width: 900px;
@@ -1146,9 +1171,7 @@
       align-items: center;
       position: relative;
     }
-    .roadmap-node:nth-child(even) .roadmap-content-wrap {
-      grid-column: 2;
-    }
+    .roadmap-node:nth-child(even) .roadmap-content-wrap { grid-column: 2; }
     .roadmap-node:nth-child(even) .roadmap-meta-wrap {
       grid-column: 1;
       grid-row: 1;
@@ -1198,11 +1221,11 @@
       font-weight: 600;
     }
 
-    /* ---------- MILESTONES / TIMELINE ---------- */
+    /* ---------- MILESTONES ---------- */
     .experience-timeline {
       display: flex;
       flex-direction: column;
-      gap: 30px;
+      gap: 24px;
       max-width: 800px;
       margin: 0 auto;
     }
@@ -1232,7 +1255,7 @@
     }
     .timeline-right {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12px;
       color: var(--accent-color);
       background: rgba(194, 164, 255, 0.05);
       border: 1px solid var(--border-color);
@@ -1262,20 +1285,21 @@
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
+      gap: 16px;
     }
     .contact-card {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 24px;
+      padding: 20px 24px;
       display: flex;
       align-items: center;
       gap: 20px;
-      transition: border-color 0.3s;
+      transition: all 0.3s ease;
     }
     .contact-card:hover {
       border-color: var(--border-glow);
+      transform: translateX(4px);
     }
     .contact-icon {
       width: 42px;
@@ -1286,7 +1310,8 @@
       justify-content: center;
       align-items: center;
       color: var(--accent-color);
-      font-size: 16px;
+      font-size: 18px;
+      font-family: var(--font-mono);
     }
     .contact-info h4 {
       font-size: 11px;
@@ -1328,28 +1353,13 @@
         grid-template-columns: 1fr;
         gap: 50px;
       }
-      .profile-grid {
-        grid-template-columns: 1fr;
-      }
-      .radar-container {
-        grid-template-columns: 1fr;
-        gap: 50px;
-      }
-      .project-grid-inner {
-        grid-template-columns: 1fr;
-      }
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
-      .contact-container {
+      .profile-grid, .radar-container, .project-grid-inner, .stats-grid, .contact-container {
         grid-template-columns: 1fr;
       }
     }
     @media (max-width: 768px) {
       section { padding: 70px 0; }
-      .experiments-grid {
-        grid-template-columns: 1fr;
-      }
+      .experiments-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .roadmap-timeline::before { left: 20px; }
       .roadmap-node {
@@ -1360,7 +1370,6 @@
       .roadmap-node:nth-child(even) .roadmap-content-wrap { grid-column: 1; }
       .roadmap-node:nth-child(even) .roadmap-meta-wrap { grid-column: 1; text-align: left; }
       .roadmap-dot-center { left: 20px; }
-      .roadmap-meta-wrap { margin-bottom: -10px; }
     }
     @media (max-width: 480px) {
       .stats-left { grid-template-columns: 1fr; }
@@ -1381,7 +1390,7 @@
   <!-- 1. LOADING SCREEN -->
   <div class="loading-screen" id="loader">
     <div class="loading-header">
-      <div class="loader-title">SujitKarad</div>
+      <div class="loader-title">Sujit Karad</div>
       <div class="loaderGame" id="loader-game">
         <div class="loaderGame-container">
           <div class="loaderGame-paddle left"></div>
@@ -1417,15 +1426,21 @@
   <nav id="nav-bar">
     <div class="container">
       <div class="nav-brand">sujit<span class="dot">.</span>ai</div>
-      <ul class="nav-links">
-        <li><a href="#about">profile</a></li>
-        <li><a href="#radar">radar</a></li>
-        <li><a href="#projects">projects</a></li>
-        <li><a href="#experiments">experiments</a></li>
-        <li><a href="#stats">metrics</a></li>
-        <li><a href="#roadmap">roadmap</a></li>
-        <li><a href="#contact">contact</a></li>
-      </ul>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#about">profile</a></li>
+          <li><a href="#radar">radar</a></li>
+          <li><a href="#projects">projects</a></li>
+          <li><a href="#experiments">experiments</a></li>
+          <li><a href="#stats">metrics</a></li>
+          <li><a href="#roadmap">roadmap</a></li>
+          <li><a href="#contact">contact</a></li>
+        </ul>
+        <a href="#contact" class="btn-nav-resume">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Resume
+        </a>
+      </div>
     </div>
   </nav>
 
@@ -1439,15 +1454,30 @@
           <div class="hero-text-in">
             <span class="eyebrow">// neural_core.init()</span>
             <h1 class="hero-title">Sujit Karad<span class="accent">AI Engineer</span></h1>
-            <p class="hero-subtitle">Building intelligent systems using Machine Learning, Deep Learning, Large Language Models, Agentic AI, and MLOps.</p>
+            <p class="hero-subtitle">Engineering high-performance AI systems using Deep Learning, Large Language Models, Multi-Agent Workflows, and Edge Inference.</p>
             
+            <div class="hero-actions">
+              <a href="#projects" class="hero-btn primary">
+                Explore Projects
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+              <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="hero-btn secondary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/sujit-karad-692b06370" target="_blank" rel="noopener noreferrer" class="hero-btn secondary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                LinkedIn
+              </a>
+            </div>
+
             <div class="now-building">
               <div class="now-building-dot"></div>
               <span class="now-building-text">Now Building:</span>
               <span class="now-building-target" id="building-target">Multi-Agent RAG Orchestration</span>
             </div>
 
-            <!-- Upgrade zsh Terminal -->
+            <!-- Terminal -->
             <div class="terminal">
               <div class="term-bar">
                 <span class="term-dot r"></span>
@@ -1456,7 +1486,7 @@
                 <p class="term-title">sujit@inference-core — zsh</p>
               </div>
               <div class="term-body" id="term-body" aria-live="polite">
-                <!-- Boot sequence script builds this -->
+                <!-- Boot sequence builds here -->
               </div>
               <div class="term-input-row">
                 <span class="prompt">sujit@inference-core</span><span class="path">:~$</span>
@@ -1468,20 +1498,18 @@
           </div>
         </div>
         
-        <!-- 3D Neural Net Column -->
+        <!-- 3D Neural Net Visual -->
         <div class="hero-visual-panel">
           <div class="canvas3d-wrapper">
             <div id="canvas3d-container"></div>
           </div>
-          <!-- Token Streaming Box -->
+          <!-- Token Stream Box -->
           <div class="model-inference-monitor">
             <div class="monitor-title">
               <span>LIVE INFERENCE LOGS</span>
               <span id="monitor-fps">FPS: 60</span>
             </div>
-            <div class="monitor-line-stream" id="monitor-stream">
-              <!-- Animated stream lines -->
-            </div>
+            <div class="monitor-line-stream" id="monitor-stream"></div>
           </div>
         </div>
       </div>
@@ -1496,23 +1524,23 @@
           <div class="profile-card">
             <h3>Mission & Perspective</h3>
             <div class="profile-text">
-              <p>I am a Computer Engineering student at Sanjivani College of Engineering, focusing my training on machine learning mechanics, neural network optimization, and local agentic architectures.</p>
-              <p>My objective is to specialize in building production-grade AI pipelines. I aim to construct efficient model architectures and deployment infrastructures that serve production workloads at scale.</p>
-              <p>I spend my time dissecting model weights, implementing papers, optimizing local LLM inferencing, and building zero-dependency scripting solutions.</p>
+              <p>I am a Computer Engineering student at Sanjivani College of Engineering, specializing in machine learning systems, deep learning architectures, and agentic workflows.</p>
+              <p>My objective is to construct production-grade AI pipelines that scale seamlessly—optimizing model weights, building custom retrieval augmentations, and engineering memory-efficient edge inferencing engines.</p>
+              <p>I spend my time testing transformer architectures, implementing research papers, developing zero-dependency CLI utilities, and accelerating hardware pipelines with CUDA & ONNX.</p>
             </div>
           </div>
           
-          <!-- Knowledge Graph visualization -->
+          <!-- Knowledge Base Graph -->
           <div class="profile-card">
             <h3>Knowledge Base Connections</h3>
             <div class="kg-visual" id="kg-container">
               <svg class="kg-lines-svg" id="kg-svg"></svg>
-              <div class="kg-visual-node node-1" data-desc="PyTorch, CNNs, Custom Dense Layers, Backprop Optimization">Deep Learning</div>
-              <div class="kg-visual-node node-2" data-desc="Transformers, Fine-Tuning, Quantization, Tokenizer construction">NLP & LLMs</div>
-              <div class="kg-visual-node node-3" data-desc="Neo4j Graph databases, Vector Indexing, Hybrid context routing">RAG Pipelines</div>
-              <div class="kg-visual-node node-4" data-desc="CrewAI, Multi-agent delegation, Task orchestration graphs">Agentic AI</div>
-              <div class="kg-visual-node node-5" data-desc="Docker, local model serving (vLLM, Ollama), API Gateways">MLOps & Serving</div>
-              <div class="kg-visual-node node-6" data-desc="Linux shell pipelines, C++ inference, custom utility scripts">Systems & CLI</div>
+              <div class="kg-visual-node node-1" data-desc="PyTorch, CNNs, Custom Dense Layers, Backpropagation Optimization">Deep Learning</div>
+              <div class="kg-visual-node node-2" data-desc="Transformers, Fine-Tuning, Quantization, Tokenizer Construction">NLP & LLMs</div>
+              <div class="kg-visual-node node-3" data-desc="Neo4j Graph Databases, Vector Indexing, Hybrid Context Routing">RAG Pipelines</div>
+              <div class="kg-visual-node node-4" data-desc="CrewAI, LangChain, Multi-agent delegation, Task Orchestration">Agentic AI</div>
+              <div class="kg-visual-node node-5" data-desc="Docker, Local Model Serving (vLLM, Ollama), FastAPI">MLOps & Serving</div>
+              <div class="kg-visual-node node-6" data-desc="Linux Shell Pipelines, C++ Inference, CUDA Optimization">Systems & CLI</div>
             </div>
             <div style="margin-top: 15px; min-height: 40px; font-family: var(--font-mono); font-size: 12px; color: var(--accent-color);" id="kg-details">
               Hover over nodes to explore connection details.
@@ -1537,29 +1565,26 @@
               <circle cx="200" cy="200" r="80" fill="none" stroke="rgba(194, 164, 255, 0.12)" stroke-width="1.5"/>
               <circle cx="200" cy="200" r="30" fill="none" stroke="rgba(194, 164, 255, 0.16)" stroke-width="1.5"/>
               
-              <!-- Quadrant lines -->
+              <!-- Quadrants -->
               <line x1="200" y1="20" x2="200" y2="380" stroke="rgba(194, 164, 255, 0.1)" stroke-width="1"/>
               <line x1="20" y1="200" x2="380" y2="200" stroke="rgba(194, 164, 255, 0.1)" stroke-width="1"/>
               
-              <!-- Quadrant Titles -->
+              <!-- Quadrant Labels -->
               <text x="210" y="35" class="radar-quadrant-label">I. ML & DEEP LEARNING</text>
               <text x="210" y="375" class="radar-quadrant-label">II. NLP & LLM SYSTEMS</text>
               <text x="25" y="35" class="radar-quadrant-label">IV. INFRA & MLOPS</text>
               <text x="25" y="375" class="radar-quadrant-label">III. AGENTIC & RAG</text>
-              
-              <!-- Interactive Dots will be appended by JS -->
             </svg>
           </div>
           
-          <!-- Detail panel -->
           <div class="radar-info-card" id="radar-info-card">
             <div class="radar-info-empty" id="radar-empty-message">
-              Click/Hover over a technology point on the radar grid to extract deep skills metadata.
+              Click/Hover over a technology point on the radar grid to inspect technical proficiency.
             </div>
             <div class="radar-info-content" id="radar-info-content">
               <h3 class="radar-info-title" id="rad-title">PyTorch</h3>
               <div class="radar-info-category" id="rad-cat">DEEP LEARNING FRAMEWORK</div>
-              <p class="radar-info-desc" id="rad-desc">Used as the core development environment for deep learning, building custom networks, optimizing backpropagation logic, and implementing academic model architectures.</p>
+              <p class="radar-info-desc" id="rad-desc">Core tool for model development, custom layer configurations, backpropagation mapping, and pipeline optimization.</p>
               <div class="radar-info-tags" id="rad-tags">
                 <span class="exp-tag">Model Design</span>
                 <span class="exp-tag">Training</span>
@@ -1589,11 +1614,11 @@
               <div class="project-desc-block">
                 <div>
                   <h4 class="project-section-subtitle">Problem</h4>
-                  <p class="project-text">Standard Vector Search RAG systems fail on complex, multi-hop queries that require connecting disparate pieces of context across multiple documents without explicit relational metadata.</p>
+                  <p class="project-text">Standard Vector Search RAG systems fail on complex, multi-hop queries that require connecting disparate context segments across multi-document repositories without relational graph structures.</p>
                 </div>
                 <div>
                   <h4 class="project-section-subtitle">Solution</h4>
-                  <p class="project-text">Constructed an agentic pipeline mapping document segments to Neo4j graph nodes and calculating vector matches. Implemented router agents in LangChain that decompose incoming requests, execute cypher query traversals, and synthesize contextual responses.</p>
+                  <p class="project-text">Constructed an agentic pipeline mapping document segments to Neo4j graph nodes and calculating cosine vector similarities. Implemented router agents in LangChain to decompose user intent, traverse cypher queries, and synthesize validated context.</p>
                 </div>
                 
                 <div class="project-metrics">
@@ -1603,14 +1628,14 @@
                   </div>
                   <div class="project-metric-item">
                     <span class="project-metric-val">+42%</span>
-                    <span class="project-metric-lbl">Hop Accuracy</span>
+                    <span class="project-metric-lbl">Multi-Hop Accuracy</span>
                   </div>
                 </div>
 
                 <div class="project-links">
-                  <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="project-btn">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    Source Code
+                  <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="project-btn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    Source Repository
                   </a>
                 </div>
               </div>
@@ -1642,17 +1667,17 @@
               <div class="project-desc-block">
                 <div>
                   <h4 class="project-section-subtitle">Problem</h4>
-                  <p class="project-text">Deploying float32 object detection models on localized low-power edge nodes (e.g. Raspberry Pi) causes CPU bottlenecks, thermal spikes, and excessive frame drop latencies.</p>
+                  <p class="project-text">Deploying float32 computer vision models on low-power edge nodes creates extreme CPU bottlenecks, thermal throttling, and unusable frame dropping.</p>
                 </div>
                 <div>
                   <h4 class="project-section-subtitle">Solution</h4>
-                  <p class="project-text">Quantized custom YOLOv8 model layers to INT8 using ONNX Runtime optimizations. Programmed a lightweight, multi-threaded frame capture and inference loop in C++ using OpenCV and CUDA to enable edge stream decoding.</p>
+                  <p class="project-text">Quantized custom YOLOv8 model layers to INT8 precision using ONNX Runtime optimizations. Programmed a multi-threaded frame capture and inference loop in C++ with OpenCV to enable real-time local decoding.</p>
                 </div>
                 
                 <div class="project-metrics">
                   <div class="project-metric-item">
                     <span class="project-metric-val">24 FPS</span>
-                    <span class="project-metric-lbl">Inference Rate</span>
+                    <span class="project-metric-lbl">Edge Inference</span>
                   </div>
                   <div class="project-metric-item">
                     <span class="project-metric-val">-68%</span>
@@ -1661,9 +1686,9 @@
                 </div>
 
                 <div class="project-links">
-                  <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="project-btn">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    Source Code
+                  <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="project-btn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    Source Repository
                   </a>
                 </div>
               </div>
@@ -1698,11 +1723,11 @@
               <div class="project-desc-block">
                 <div>
                   <h4 class="project-section-subtitle">Problem</h4>
-                  <p class="project-text">Commercial ledger tools track and process personal transaction histories on remote servers, causing security concerns and dependency on cloud network APIs.</p>
+                  <p class="project-text">Commercial ledger tools store personal transaction logs on remote cloud infrastructure, introducing security risks and unnecessary API downtime vulnerabilities.</p>
                 </div>
                 <div>
                   <h4 class="project-section-subtitle">Solution</h4>
-                  <p class="project-text">Programmed a zero-dependency CLI tracking ledger in Python. Implemented custom hashing and security layers to protect JSON files locally on local workstations.</p>
+                  <p class="project-text">Engineered a zero-dependency CLI financial tracker in Python. Implemented custom local hashing and cryptographic verification to secure records strictly on the user's workstation.</p>
                 </div>
                 
                 <div class="project-metrics">
@@ -1717,9 +1742,9 @@
                 </div>
 
                 <div class="project-links">
-                  <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="project-btn">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    Source Code
+                  <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="project-btn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    Source Repository
                   </a>
                 </div>
               </div>
@@ -1757,17 +1782,17 @@
           <div class="exp-card">
             <div class="exp-date">MAY 2026</div>
             <h3 class="exp-title">Custom BPE Tokenizer</h3>
-            <p class="exp-desc">Implemented a Byte-Pair Encoding (BPE) tokenizer from scratch in Python to map out the vocabulary building process of models.</p>
+            <p class="exp-desc">Implemented a Byte-Pair Encoding (BPE) tokenizer from scratch in Python to explore vocabulary merges and compression ratios.</p>
             <div class="exp-tags">
               <span class="exp-tag">NLP</span>
-              <span class="exp-tag">Tokenizer</span>
+              <span class="exp-tag">Tokenization</span>
             </div>
           </div>
           <!-- Exp 2 -->
           <div class="exp-card">
             <div class="exp-date">APRIL 2026</div>
-            <h3 class="exp-title">GGUF Quantization Logs</h3>
-            <p class="exp-desc">Tested Llama-3 models quantized to Q4_K_M and Q8_0 weights, benchmarking latency rates against memory bandwidth capacities.</p>
+            <h3 class="exp-title">GGUF Quantization Benchmarks</h3>
+            <p class="exp-desc">Benchmarked Llama-3 models quantized to Q4_K_M and Q8_0 weights, evaluating token latency vs. memory bandwidth on consumer hardware.</p>
             <div class="exp-tags">
               <span class="exp-tag">Inference</span>
               <span class="exp-tag">Quantization</span>
@@ -1776,11 +1801,11 @@
           <!-- Exp 3 -->
           <div class="exp-card">
             <div class="exp-date">MARCH 2026</div>
-            <h3 class="exp-title">Feedforward Network from scratch</h3>
-            <p class="exp-desc">Wrote a multi-layer perceptron from scratch in NumPy, manualizing forward/backward matrix multiplications and loss calculation.</p>
+            <h3 class="exp-title">NumPy Neural Net from Scratch</h3>
+            <p class="exp-desc">Wrote a multi-layer perceptron strictly in NumPy, implementing forward/backward matrix multiplications and loss calculation manually.</p>
             <div class="exp-tags">
               <span class="exp-tag">ML Foundations</span>
-              <span class="exp-tag">Math</span>
+              <span class="exp-tag">Linear Algebra</span>
             </div>
           </div>
         </div>
@@ -1798,7 +1823,7 @@
           <div class="stats-left">
             <div class="stat-box">
               <span class="stat-val">3</span>
-              <span class="stat-lbl">Models Configured</span>
+              <span class="stat-lbl">Models Deployed</span>
             </div>
             <div class="stat-box">
               <span class="stat-val">240+</span>
@@ -1818,12 +1843,10 @@
           <div class="stats-right">
             <div class="stats-header-inner">
               <span class="stats-title-inner">COMMIT FREQUENCY HEATMAP</span>
-              <span style="font-size: 11px; color: var(--text-muted);">SujitKarad on GitHub</span>
+              <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" style="font-size: 11px; color: var(--text-muted); text-decoration: underline;">Sujitkarad on GitHub</a>
             </div>
             <div class="heatmap-scroll">
-              <div class="heatmap-grid" id="heatmap-grid-elem">
-                <!-- Heatmap cells populated by JS -->
-              </div>
+              <div class="heatmap-grid" id="heatmap-grid-elem"></div>
             </div>
             <div style="display: flex; gap: 15px; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); justify-content: flex-end; align-items: center;">
               <span>Less</span>
@@ -1854,7 +1877,7 @@
             <div class="roadmap-dot-center"></div>
             <div class="roadmap-content-wrap">
               <h3>Agent Automation Frameworks</h3>
-              <p>Studying dynamic agent structures using CrewAI and AutoGen to choreograph task loops and self-correction code routes.</p>
+              <p>Designing dynamic multi-agent architectures using CrewAI and LangGraph to choreograph autonomous task loops and self-correcting execution pipelines.</p>
             </div>
             <div class="roadmap-meta-wrap">Q2 - 2026</div>
           </div>
@@ -1862,8 +1885,8 @@
           <div class="roadmap-node">
             <div class="roadmap-dot-center"></div>
             <div class="roadmap-content-wrap">
-              <h3>CUDA Foundations & Writing Kernels</h3>
-              <p>Moving beyond high-level models into custom GPU kernel design. Writing vector additions and basic matrix operations directly in CUDA C/C++.</p>
+              <h3>CUDA Foundations & Custom GPU Kernels</h3>
+              <p>Advancing into low-level acceleration. Writing parallel vector operations and matrix multiplications directly in CUDA C/C++.</p>
             </div>
             <div class="roadmap-meta-wrap">Q3 - 2026</div>
           </div>
@@ -1871,8 +1894,8 @@
           <div class="roadmap-node">
             <div class="roadmap-dot-center"></div>
             <div class="roadmap-content-wrap">
-              <h3>Triton Kernels & DeepSpeed</h3>
-              <p>Exploring OpenAI's Triton language for writing efficient GPU code in Python, and experimenting with DeepSpeed for model parallel training configurations.</p>
+              <h3>Triton Kernels & Distributed Training</h3>
+              <p>Mastering OpenAI's Triton language for fast GPU programming in Python, and configuring distributed training pipelines with DeepSpeed.</p>
             </div>
             <div class="roadmap-meta-wrap">Q4 - 2026</div>
           </div>
@@ -1898,8 +1921,8 @@
           <!-- Card 2 -->
           <div class="timeline-card">
             <div class="timeline-left">
-              <span class="timeline-role">Core Contributor - Projects & Systems</span>
-              <span class="timeline-org">Self-directed Systems Development</span>
+              <span class="timeline-role">Self-Directed Systems & AI Researcher</span>
+              <span class="timeline-org">Deep Learning, Agentic Architectures & MLOps Pipelines</span>
             </div>
             <span class="timeline-right">2024 - PRESENT</span>
           </div>
@@ -1916,32 +1939,32 @@
         <div class="contact-container">
           <div class="contact-left">
             <h3>Let's collaborate.</h3>
-            <p>I'm open to discussing internships, collaborations, or general inquiries. Drop me an email or find me on socials!</p>
+            <p>I am open to AI Engineering roles, research collaborations, internships, and technical discussions. Connect with me directly below!</p>
           </div>
           
           <div class="contact-grid">
-            <!-- Email -->
-            <a href="mailto:your.email@example.com" class="contact-card">
-              <div class="contact-icon">✉</div>
-              <div class="contact-info">
-                <h4>Email</h4>
-                <p>your.email@example.com</p>
-              </div>
-            </a>
             <!-- LinkedIn -->
             <a href="https://www.linkedin.com/in/sujit-karad-692b06370" target="_blank" rel="noopener noreferrer" class="contact-card">
               <div class="contact-icon">in</div>
               <div class="contact-info">
                 <h4>LinkedIn</h4>
-                <p>sujit-karad-692b06370</p>
+                <p>linkedin.com/in/sujit-karad-692b06370</p>
               </div>
             </a>
             <!-- GitHub -->
-            <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer" class="contact-card">
               <div class="contact-icon">git</div>
               <div class="contact-info">
                 <h4>GitHub</h4>
-                <p>github.com/yourusername</p>
+                <p>github.com/Sujitkarad</p>
+              </div>
+            </a>
+            <!-- Live Portfolio -->
+            <a href="https://sujitkarad0.netlify.app/" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <div class="contact-icon">web</div>
+              <div class="contact-info">
+                <h4>Live Deployment</h4>
+                <p>sujitkarad0.netlify.app</p>
               </div>
             </a>
           </div>
@@ -1955,41 +1978,40 @@
   <footer>
     <div class="container">
       <div class="footer-links">
-        <a href="mailto:your.email@example.com">email</a>
-        <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer">github</a>
+        <a href="https://github.com/Sujitkarad" target="_blank" rel="noopener noreferrer">github</a>
         <a href="https://www.linkedin.com/in/sujit-karad-692b06370" target="_blank" rel="noopener noreferrer">linkedin</a>
+        <a href="https://sujitkarad0.netlify.app/" target="_blank" rel="noopener noreferrer">portfolio</a>
       </div>
-      <div>Designed & Developed by Sujit Karad &copy; <span id="current-year">2026</span></div>
+      <div>Designed & Engineered by Sujit Karad &copy; <span id="current-year">2026</span></div>
     </div>
   </footer>
 
   <!-- ---------- JAVASCRIPT ENGINE ---------- -->
   <script>
-    // Set current year
+    // Current Year
     document.getElementById('current-year').textContent = new Date().getFullYear();
 
-    // Escape functions
+    // Escape helper
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
     }
-    function escapeAttr(str) { return escapeHtml(str); }
 
-    // Sujit's configuration object
+    // Sujit Configuration
     const CONFIG = {
       name: "Sujit",
       fullName: "Sujit Karad",
       role: "AI Engineer — specializing in machine learning, deep learning, local LLM serving, and agent pipelines.",
       about: [
-        "Computer Engineering student at Sanjivani College of Engineering, currently focusing on neural network systems.",
+        "Computer Engineering student at Sanjivani College of Engineering, specializing in neural network systems.",
         "Deeply interested in agentic orchestration, memory-efficient RAG systems, and Edge AI local inference.",
         "Practicing low-level logic writing, dataset pre-processing, and systems optimization."
       ],
       skills: {
         "ML & Deep Learning": ["PyTorch", "NumPy", "Scikit-Learn", "Backprop Math", "CUDA Basics"],
-        "NLP & LLMs": ["Transformers", "Prompt Engineering", "Fine-Tuning", "Vector databases", "Tokenization"],
-        "Agentic & RAG": ["LangChain", "LlamaIndex", "CrewAI", "Neo4j Graph databases", "Semantic search"],
+        "NLP & LLMs": ["Transformers", "Prompt Engineering", "Fine-Tuning", "Vector DBs", "Tokenization"],
+        "Agentic & RAG": ["LangChain", "LlamaIndex", "CrewAI", "Neo4j Graph DBs", "Semantic Search"],
         "MLOps & Serving": ["Docker", "FastAPI", "ONNX Runtime", "vLLM", "Ollama", "Git & CLI"]
       },
       projects: [
@@ -2008,11 +2030,6 @@
           desc: "Local-first zero-dependency CLI ledger written in Python, featuring custom local encryption.",
           tags: ["Python", "Cryptography", "CLI", "JSON"]
         }
-      ],
-      contact: [
-        { label: "email", value: "your.email@example.com", href: "mailto:your.email@example.com" },
-        { label: "github", value: "github.com/yourusername", href: "https://github.com/yourusername" },
-        { label: "linkedin", value: "linkedin.com/in/sujit-karad-692b06370", href: "https://www.linkedin.com/in/sujit-karad-692b06370" }
       ]
     };
 
@@ -2051,7 +2068,7 @@
       }
     }
 
-    const maxBgCount = Math.min(window.innerWidth <= 768 ? 20 : 50, 50);
+    const maxBgCount = Math.min(window.innerWidth <= 768 ? 20 : 45, 45);
     for(let i=0; i<maxBgCount; i++) bgParticles.push(new BgParticle());
 
     let mouseCoords = { x: null, y: null };
@@ -2070,7 +2087,6 @@
         p.update();
         p.draw();
       });
-      // Connections
       for(let i=0; i<bgParticles.length; i++) {
         for(let j=i+1; j<bgParticles.length; j++) {
           let dx = bgParticles[i].x - bgParticles[j].x;
@@ -2085,27 +2101,13 @@
             bgCtx.stroke();
           }
         }
-        if (mouseCoords.x !== null && mouseCoords.y !== null) {
-          let dx = bgParticles[i].x - mouseCoords.x;
-          let dy = bgParticles[i].y - mouseCoords.y;
-          let d = Math.sqrt(dx*dx + dy*dy);
-          if (d < 130) {
-            bgCtx.beginPath();
-            bgCtx.moveTo(bgParticles[i].x, bgParticles[i].y);
-            bgCtx.lineTo(mouseCoords.x, mouseCoords.y);
-            bgCtx.strokeStyle = `rgba(194, 164, 255, ${0.15 * (1 - d/130)})`;
-            bgCtx.lineWidth = 0.9;
-            bgCtx.stroke();
-          }
-        }
       }
       requestAnimationFrame(drawBgConstellation);
     }
     drawBgConstellation();
 
-    // ---------- MAGNETIC WELCOME PORTAL BUTTON ----------
+    // ---------- MAGNETIC PORTAL BUTTON ----------
     const buttonWrap = document.getElementById('loader-button-wrap');
-    const hoverGlow = document.getElementById('loader-glow');
     buttonWrap.addEventListener('mousemove', (e) => {
       const rect = buttonWrap.getBoundingClientRect();
       const x = e.clientX - rect.left;
@@ -2114,23 +2116,23 @@
       buttonWrap.style.setProperty('--mouse-y', `${y}px`);
     });
 
-    // LOADING SEQUENCE TICKER
+    // LOADING TICKER
     const loadPctText = document.getElementById('load-pct');
     let pct = 0;
     const tickerInt = setInterval(() => {
       if (pct < 100) {
-        pct += Math.floor(Math.random() * 14) + 3;
+        pct += Math.floor(Math.random() * 15) + 5;
         if (pct > 100) pct = 100;
         loadPctText.textContent = pct;
       } else {
         clearInterval(tickerInt);
         setTimeout(() => {
           buttonWrap.classList.add('ready');
-        }, 300);
+        }, 200);
       }
-    }, 110);
+    }, 90);
 
-    // CLICK PORTAL SCALING EXPANSION
+    // PORTAL CLICK EXPANSION
     buttonWrap.addEventListener('click', () => {
       if(!buttonWrap.classList.contains('ready')) return;
       document.getElementById('loader-game').style.opacity = '0';
@@ -2150,7 +2152,7 @@
       }, 700);
     });
 
-    // ---------- MAGNETIC HOVER CURSOR TRAIL ----------
+    // ---------- MAGNETIC CURSOR ----------
     const mainCursor = document.querySelector('.cursor-main');
     const dotCursor = document.querySelector('.cursor-dot');
     let targetX = 0, targetY = 0;
@@ -2164,8 +2166,8 @@
     });
 
     function animateCursor() {
-      currentX += (targetX - currentX) * 0.14;
-      currentY += (targetY - currentY) * 0.14;
+      currentX += (targetX - currentX) * 0.15;
+      currentY += (targetY - currentY) * 0.15;
       mainCursor.style.left = currentX + 'px';
       mainCursor.style.top = currentY + 'px';
       requestAnimationFrame(animateCursor);
@@ -2177,7 +2179,7 @@
       el.addEventListener('mouseleave', () => mainCursor.classList.remove('cursor-hover'));
     });
 
-    // ---------- KNOWLEDGE BASE CONNECTIONS HOVER ----------
+    // ---------- KNOWLEDGE BASE DETAILS ----------
     const kgDetails = document.getElementById('kg-details');
     document.querySelectorAll('.kg-visual-node').forEach(node => {
       node.addEventListener('mouseover', () => {
@@ -2190,7 +2192,6 @@
       });
     });
 
-    // Draw lines between nodes in SVG knowledge map
     function drawKnowledgeGraphLines() {
       const container = document.getElementById('kg-container');
       const svg = document.getElementById('kg-svg');
@@ -2209,7 +2210,6 @@
         });
       });
 
-      // Connect nodes sequentially or symmetrically
       const connections = [
         [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [0, 4], [1, 5], [2, 4], [0, 3]
       ];
@@ -2221,50 +2221,41 @@
           line.setAttribute('y1', positions[i].y);
           line.setAttribute('x2', positions[j].x);
           line.setAttribute('y2', positions[j].y);
-          line.setAttribute('stroke', 'rgba(194, 164, 255, 0.08)');
+          line.setAttribute('stroke', 'rgba(194, 164, 255, 0.1)');
           line.setAttribute('stroke-width', '1.5');
           svg.appendChild(line);
         }
       });
     }
-    // Draw on DOM load
-    window.addEventListener('load', () => {
-      setTimeout(drawKnowledgeGraphLines, 500);
-    });
+    window.addEventListener('load', () => setTimeout(drawKnowledgeGraphLines, 400));
     window.addEventListener('resize', drawKnowledgeGraphLines);
 
-    // ---------- INTERACTIVE TECHNOLOGY RADAR DATA ----------
+    // ---------- CAPABILITY RADAR ----------
     const RADAR_DATA = [
-      // Quadrant 1: ML & Deep Learning (Top Right)
       { name: "PyTorch", x: 260, y: 150, q: 1, category: "Core Neural Framework", desc: "Core tool for model development, custom layer configurations, backpropagation mapping, and pipeline optimization.", tags: ["Models", "Training"] },
       { name: "NumPy & Pandas", x: 310, y: 120, q: 1, category: "Data Structuring", desc: "Foundational libraries for algebraic tensor manipulation, linear math vectors, and massive tabular pre-processing pipelines.", tags: ["Data Science", "Math"] },
       { name: "Scikit-Learn", x: 230, y: 170, q: 1, category: "Classical ML Framework", desc: "Used for implementing regressors, decision forest estimators, dimension scalers, and clustering models.", tags: ["Classification", "Math"] },
       { name: "CUDA & ONNX", x: 340, y: 60, q: 1, category: "Hardware Accelerations", desc: "Studying INT8 quantization models on direct CUDA threads to optimize latency loads on localized micro GPU nodes.", tags: ["Inference", "Quantization"] },
 
-      // Quadrant 2: NLP & LLM Systems (Bottom Right)
-      { name: "Transformers", x: 270, y: 250, q: 2, category: "NLP Architectures", desc: "Working with HuggingFace pipelines, custom attention maps, sequence generation loaders, and local weight weights.", tags: ["Transformers", "Tokenizer"] },
+      { name: "Transformers", x: 270, y: 250, q: 2, category: "NLP Architectures", desc: "Working with HuggingFace pipelines, custom attention maps, sequence generation loaders, and local model weights.", tags: ["Transformers", "Tokenizer"] },
       { name: "Fine-Tuning (PEFT/LoRA)", x: 320, y: 280, q: 2, category: "Model Alignments", desc: "Configuring LoRA adapters to adapt pre-trained LLMs to domain datasets while minimizing parameter memory.", tags: ["LoRA", "PEFT"] },
-      { name: "Vector Indexing (ChromaDB)", x: 240, y: 230, q: 2, category: "Embedding Warehouses", desc: "Indexing document chunks into specialized vector representations. Managing cosine matching and indexing retrieval routes.", tags: ["RAG", "Embeddings"] },
-      { name: "Prompt Optimization", x: 350, y: 340, q: 2, category: "Context Engineering", desc: "Designing structured instructions, few-shot layouts, and system alignments to guarantee structural output compliance.", tags: ["Prompting", "JSON schemas"] },
+      { name: "Vector Indexing (ChromaDB)", x: 240, y: 230, q: 2, category: "Embedding Stores", desc: "Indexing document chunks into specialized vector representations. Managing cosine matching and indexing retrieval routes.", tags: ["RAG", "Embeddings"] },
+      { name: "Prompt Optimization", x: 350, y: 340, q: 2, category: "Context Engineering", desc: "Designing structured instructions, few-shot layouts, and system alignments to guarantee structural output compliance.", tags: ["Prompting", "JSON Schemas"] },
 
-      // Quadrant 3: Agentic & RAG (Bottom Left)
       { name: "LangChain", x: 140, y: 240, q: 3, category: "Agent Core Orchestrator", desc: "Structuring cognitive agent routing graphs, tools integration, conversation buffers, and recursive execution paths.", tags: ["Agents", "Chains"] },
-      { name: "LlamaIndex", x: 90, y: 270, q: 3, category: "Advanced Context ingestion", desc: "Building ingestion graphs, hybrid retrieval paths, document tree parsers, and node-level ingestion pipelines.", tags: ["Data Pipelines", "RAG"] },
+      { name: "LlamaIndex", x: 90, y: 270, q: 3, category: "Advanced Context Ingestion", desc: "Building ingestion graphs, hybrid retrieval paths, document tree parsers, and node-level ingestion pipelines.", tags: ["Data Pipelines", "RAG"] },
       { name: "CrewAI & AutoGen", x: 60, y: 330, q: 3, category: "Multi-Agent Orchestrators", desc: "Testing autonomous agent groups delegation structures, task loop routing, and self-fixing execution pathways.", tags: ["Multi-Agent", "Loops"] },
       { name: "Graph DBs (Neo4j)", x: 170, y: 220, q: 3, category: "Relational Context Indexes", desc: "Mapping files to knowledge nodes and traversing structural graph nodes to resolve multi-hop QA requests.", tags: ["Knowledge Graph", "RAG"] },
 
-      // Quadrant 4: MLOps & Systems (Top Left)
       { name: "Docker Containerization", x: 150, y: 150, q: 4, category: "Deploy Infrastructure", desc: "Packaging systems and databases into sandbox containers to assure repeatable, node-consistent deploys.", tags: ["Docker", "MLOps"] },
-      { name: "FastAPI serving", x: 110, y: 120, q: 4, category: "API Gateways", desc: "Constructing high-throughput model serving REST endpoints, using validation schemas and parallel query workers.", tags: ["API", "Backend"] },
+      { name: "FastAPI Serving", x: 110, y: 120, q: 4, category: "API Gateways", desc: "Constructing high-throughput model serving REST endpoints, using validation schemas and parallel query workers.", tags: ["API", "Backend"] },
       { name: "vLLM / Ollama", x: 80, y: 70, q: 4, category: "Local Inference Servers", desc: "Configuring memory-efficient local servers with PagedAttention and weight quantization logs.", tags: ["Model Serving", "Local AI"] },
       { name: "Git Actions MLOps", x: 50, y: 50, q: 4, category: "CI/CD & Shell Automation", desc: "Structuring action script routines, automating tests, lint checking code repos, and managing CLI commands.", tags: ["Actions", "Linux"] }
     ];
 
-    // Populate Radar Dots
     const radarSvg = document.getElementById('radar-svg-elem');
     const radarEmptyMsg = document.getElementById('radar-empty-message');
     const radarInfoContent = document.getElementById('radar-info-content');
-    
     const radTitle = document.getElementById('rad-title');
     const radCat = document.getElementById('rad-cat');
     const radDesc = document.getElementById('rad-desc');
@@ -2277,66 +2268,48 @@
       dot.setAttribute('r', '5');
       dot.setAttribute('class', 'radar-dot');
       
-      dot.addEventListener('mouseover', () => {
-        showRadarDetails(data);
-      });
-      dot.addEventListener('click', () => {
-        showRadarDetails(data);
-      });
+      const show = () => {
+        radarEmptyMsg.style.display = 'none';
+        radarInfoContent.style.display = 'block';
+        radTitle.textContent = data.name;
+        radCat.textContent = data.category;
+        radDesc.textContent = data.desc;
+        radTags.innerHTML = '';
+        data.tags.forEach(t => {
+          const span = document.createElement('span');
+          span.className = 'exp-tag';
+          span.textContent = t;
+          radTags.appendChild(span);
+        });
+      };
 
+      dot.addEventListener('mouseover', show);
+      dot.addEventListener('click', show);
       radarSvg.appendChild(dot);
     });
 
-    function showRadarDetails(data) {
-      radarEmptyMsg.style.display = 'none';
-      radarInfoContent.style.display = 'block';
-      
-      radTitle.textContent = data.name;
-      radCat.textContent = data.category;
-      radDesc.textContent = data.desc;
-      
-      radTags.innerHTML = '';
-      data.tags.forEach(t => {
-        const span = document.createElement('span');
-        span.className = 'exp-tag';
-        span.textContent = t;
-        radTags.appendChild(span);
-      });
-    }
-
-    // ---------- DYNAMIC MOCK HEATMAP GENERATOR ----------
+    // ---------- COMMIT HEATMAP ----------
     const heatmapGrid = document.getElementById('heatmap-grid-elem');
     if (heatmapGrid) {
-      const today = new Date();
-      // Generate 53 weeks * 7 days = 371 cells
       for(let i=0; i<371; i++) {
         const cell = document.createElement('div');
         cell.className = 'heatmap-cell';
-        
-        // Randomly set contribution levels to look organic
         const rand = Math.random();
-        if (rand > 0.85) {
-          cell.classList.add('heatmap-level-4');
-        } else if (rand > 0.7) {
-          cell.classList.add('heatmap-level-3');
-        } else if (rand > 0.5) {
-          cell.classList.add('heatmap-level-2');
-        } else if (rand > 0.25) {
-          cell.classList.add('heatmap-level-1');
-        }
+        if (rand > 0.85) cell.classList.add('heatmap-level-4');
+        else if (rand > 0.7) cell.classList.add('heatmap-level-3');
+        else if (rand > 0.5) cell.classList.add('heatmap-level-2');
+        else if (rand > 0.25) cell.classList.add('heatmap-level-1');
         
-        // Tooltip
         const commits = Math.floor(rand * 15);
         const tooltip = document.createElement('div');
         tooltip.className = 'heatmap-tooltip';
         tooltip.textContent = commits > 0 ? `${commits} commits` : 'no commits';
         cell.appendChild(tooltip);
-
         heatmapGrid.appendChild(cell);
       }
     }
 
-    // ---------- INTERACTIVE UPGRADED TERMINAL ----------
+    // ---------- TERMINAL ENGINE ----------
     const termBody = document.getElementById('term-body');
     const termInput = document.getElementById('term-input');
 
@@ -2381,9 +2354,7 @@
 
     function scrollToSection(id) {
       const target = document.getElementById(id);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     termInput.addEventListener('keydown', (e) => {
@@ -2393,22 +2364,15 @@
       
       promptLine(raw);
       const cmd = raw.toLowerCase();
-      
       if (COMMANDS[cmd]) {
         COMMANDS[cmd]();
       } else {
         printLine(`<span class="out err">Command not found: '${escapeHtml(cmd)}' — try 'help'</span>`, true);
       }
-      
       termInput.value = '';
     });
 
-    const bootLines = [
-      { cmd: "initialize_model.sh", out: "Loading Llama-3-Sujit-Core weights... Done." },
-      { cmd: "system_status --query", out: "Inference core active. Quantization level: float16. MLOps nodes connected." }
-    ];
-
-    async function typeText(element, text, speed = 20) {
+    async function typeText(element, text, speed = 18) {
       for (let i = 0; i < text.length; i++) {
         element.textContent += text[i];
         await new Promise(r => setTimeout(r, speed));
@@ -2417,6 +2381,10 @@
 
     async function bootTerminal() {
       termInput.disabled = true;
+      const bootLines = [
+        { cmd: "initialize_model.sh", out: "Loading Llama-3-Sujit-Core weights... Done." },
+        { cmd: "system_status --query", out: "Inference core active. Quantization level: float16. MLOps nodes connected." }
+      ];
       for (const line of bootLines) {
         const p = document.createElement('p');
         p.className = 'term-line';
@@ -2427,17 +2395,17 @@
         p.appendChild(cmdSpan);
         
         await typeText(cmdSpan, line.cmd);
-        await new Promise(r => setTimeout(r, 200));
+        await new Promise(r => setTimeout(r, 180));
         
         printLine(`<span class="out">${escapeHtml(line.out)}</span>`);
-        await new Promise(r => setTimeout(r, 150));
+        await new Promise(r => setTimeout(r, 120));
       }
       printLine(`<span class="out success">System fully calibrated. Type 'help' to navigate.</span>`);
       termInput.disabled = false;
       termInput.focus();
     }
 
-    // ---------- THREE.JS INTERACTIVE 3D NEURAL NET ----------
+    // ---------- THREE.JS 3D NEURAL NETWORK ----------
     function init3DNeuralNet() {
       const container3D = document.getElementById('canvas3d-container');
       if (!container3D) return;
@@ -2454,7 +2422,6 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       container3D.appendChild(renderer.domElement);
 
-      // Light Setup
       const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
       scene.add(ambientLight);
 
@@ -2462,8 +2429,7 @@
       pointLight.position.set(2, 3, 4);
       scene.add(pointLight);
 
-      // Structure of Layers
-      const layers = [4, 5, 5, 2]; // Input, Hidden 1, Hidden 2, Output
+      const layers = [4, 5, 5, 2];
       const nodes = [];
       const nodeMeshes = [];
       const connections = [];
@@ -2471,23 +2437,20 @@
       const layerSpacing = 1.6;
       const startX = -((layers.length - 1) * layerSpacing) / 2;
 
-      // Create Nodes
       layers.forEach((count, lIdx) => {
         const x = startX + lIdx * layerSpacing;
         const layerNodes = [];
-        
         const nodeSpacing = 0.9;
         const startY = -((count - 1) * nodeSpacing) / 2;
 
         for (let nIdx = 0; nIdx < count; nIdx++) {
           const y = startY + nIdx * nodeSpacing;
-          const z = (Math.random() - 0.5) * 0.4; // slight 3D depth jitter
+          const z = (Math.random() - 0.5) * 0.4;
 
-          // Node Geometry & Material
           const isInput = lIdx === 0;
           const isOutput = lIdx === layers.length - 1;
-          
           const size = isInput || isOutput ? 0.11 : 0.08;
+
           const geom = new THREE.SphereGeometry(size, 16, 16);
           const mat = new THREE.MeshStandardMaterial({
             color: isInput ? 0xa87cff : (isOutput ? 0xffffff : 0x8a7e93),
@@ -2501,19 +2464,15 @@
           mesh.position.set(x, y, z);
           scene.add(mesh);
           
-          // Custom node data
-          const nodeData = { x, y, z, mesh, layer: lIdx };
-          layerNodes.push(nodeData);
+          layerNodes.push({ x, y, z, mesh, layer: lIdx });
           nodeMeshes.push(mesh);
         }
         nodes.push(layerNodes);
       });
 
-      // Create Synapses (Lines)
       for (let i = 0; i < nodes.length - 1; i++) {
         const currentLayer = nodes[i];
         const nextLayer = nodes[i + 1];
-
         currentLayer.forEach(fromNode => {
           nextLayer.forEach(toNode => {
             const geom = new THREE.BufferGeometry().setFromPoints([
@@ -2532,7 +2491,6 @@
         });
       }
 
-      // Signal Pulses Array
       let pulses = [];
       const pulseGeom = new THREE.SphereGeometry(0.035, 8, 8);
       const pulseMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
@@ -2550,7 +2508,6 @@
         });
       }
 
-      // Fire random automatic pulses
       setInterval(() => {
         if(nodes[0] && nodes[1]) {
           const startNode = nodes[0][Math.floor(Math.random() * nodes[0].length)];
@@ -2562,7 +2519,6 @@
         }
       }, 500);
 
-      // Trigger dynamic tokens stream on HTML
       const monitorStream = document.getElementById('monitor-stream');
       const tokenTokens = ["embedding", "attention", "feedforward", "relu", "matmul", "qk_transpose", "loss", "softmax", "gradient", "weights"];
       
@@ -2572,7 +2528,6 @@
         line.className = 'monitor-line';
         if (type === 'success') line.classList.add('green');
         if (type === 'accent') line.classList.add('purple');
-        
         line.textContent = `[${new Date().toLocaleTimeString()}] ${text}`;
         monitorStream.appendChild(line);
         if (monitorStream.children.length > 5) {
@@ -2580,12 +2535,10 @@
         }
       }
 
-      // Interaction: Click to fire signal cascades
       const raycaster = new THREE.Raycaster();
       const mouse = new THREE.Vector2();
 
       window.addEventListener('click', (e) => {
-        // Adjust client calculations relative to canvas boundary
         const rect = renderer.domElement.getBoundingClientRect();
         mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -2595,7 +2548,6 @@
 
         if (intersects.length > 0) {
           const hitMesh = intersects[0].object;
-          // Find matching node data
           let hitNode = null;
           for (let l = 0; l < nodes.length; l++) {
             hitNode = nodes[l].find(n => n.mesh === hitMesh);
@@ -2603,20 +2555,15 @@
           }
 
           if (hitNode) {
-            // Trigger visual glow
             hitMesh.material.emissiveIntensity = 2;
             gsap.to(hitMesh.material, { emissiveIntensity: 0.5, duration: 0.6 });
-            
-            // Fire pulses to all connected next nodes
             const connected = connections.filter(c => c.from === hitNode);
             connected.forEach(conn => spawnPulse(conn.from, conn.to));
-            
-            printMonitorLog('accent', `Input Node Triggered: layer_${hitNode.layer} (Manual Fire)`);
+            printMonitorLog('accent', `Node Triggered: layer_${hitNode.layer} (Cascade)`);
           }
         }
       });
 
-      // Mouse movements rotation
       let mouseX = 0, mouseY = 0;
       let targetRotX = 0, targetRotY = 0;
       container3D.addEventListener('mousemove', (e) => {
@@ -2627,26 +2574,19 @@
         targetRotX = mouseY * 0.4;
       });
 
-      const clock = new THREE.Clock();
-
       function updateScene() {
         requestAnimationFrame(updateScene);
-
-        // Smooth rotation
         scene.rotation.y += (targetRotY - scene.rotation.y) * 0.05;
         scene.rotation.x += (targetRotX - scene.rotation.x) * 0.05;
 
-        // Update Pulses - Backward loop to safely mutate array during iteration
         for (let i = pulses.length - 1; i >= 0; i--) {
           const p = pulses[i];
           p.progress += p.speed;
           if (p.progress >= 1) {
-            // Arrived
             scene.remove(p.mesh);
             p.mesh.geometry.dispose();
             pulses.splice(i, 1);
 
-            // Trigger further pulse cascade (50% probability to propagate)
             if (p.to.layer < layers.length - 1 && Math.random() > 0.3) {
               const connected = connections.filter(c => c.from === p.to);
               if (connected.length > 0) {
@@ -2654,13 +2594,11 @@
                 spawnPulse(nextConn.from, nextConn.to);
               }
             } else if (p.to.layer === layers.length - 1) {
-              // Output layer reached! Print inference tokens
               const randToken = tokenTokens[Math.floor(Math.random() * tokenTokens.length)];
               const lossVal = (0.01 + Math.random() * 0.15).toFixed(4);
-              printMonitorLog('success', `Decoded: '${randToken}' | cross_entropy_loss: ${lossVal}`);
+              printMonitorLog('success', `Decoded: '${randToken}' | loss: ${lossVal}`);
             }
           } else {
-            // Interpolate position along line
             const currentPos = new THREE.Vector3().lerpVectors(
               new THREE.Vector3(p.from.x, p.from.y, p.from.z),
               new THREE.Vector3(p.to.x, p.to.y, p.to.z),
@@ -2674,7 +2612,6 @@
       }
       updateScene();
 
-      // Resize
       window.addEventListener('resize', () => {
         const wNew = container3D.clientWidth;
         const hNew = container3D.clientHeight;
